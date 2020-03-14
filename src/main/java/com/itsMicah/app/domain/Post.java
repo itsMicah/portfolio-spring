@@ -23,6 +23,12 @@ public class Post {
 
     private String subtitle;
 
+    @Column(nullable = false)
+    private String created;
+
+    @Column(nullable = false)
+    private String updated;
+
     public Post() {}
 
     public Post(String title, String body) {
@@ -52,6 +58,12 @@ public class Post {
 
     public String getSubtitle() { return subtitle; }
 
+    public String getCreated() { return created; }
+
     public void setSubtitle(String subtitle) { this.subtitle = subtitle; }
+
+    public String getUpdated() { return updated; }
+
+    public void setUpdated(String updated) { this.updated = updated; }
 
 }
