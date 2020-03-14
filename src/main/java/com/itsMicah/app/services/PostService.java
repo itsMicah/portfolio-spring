@@ -11,8 +11,11 @@ public class PostService {
     @Autowired
     PostRepository postRepository;
 
-    public Post createPost(Post post) {
+    public Post savePost(Post post) {
         return postRepository.save(post);
     }
 
+    public Post getPost(long id) {
+        return postRepository.findById(id);
+    }
 }
