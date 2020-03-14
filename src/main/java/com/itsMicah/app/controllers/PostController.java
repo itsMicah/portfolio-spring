@@ -1,5 +1,6 @@
 package com.itsMicah.app.controllers;
 
+import com.itsMicah.app.PostNotFoundException;
 import com.itsMicah.app.domain.Post;
 import com.itsMicah.app.services.PostService;
 import org.slf4j.Logger;
@@ -73,6 +74,9 @@ public class PostController {
     @ResponseBody
     public Post getPost(@PathVariable Long id) {
         Post post = postService.getPost(id);
+        if (post == null) {
+            throw new PostNotFoundException(id);
+        }
         return post;
     }
 
@@ -90,7 +94,7 @@ public class PostController {
     public Page<Post> findPaginated(@RequestParam(name = "page", defaultValue = "0", required = false) int page,
                                     @RequestParam(name = "size", defaultValue = "10", required = false) int size, UriComponentsBuilder uriBuilder,
                                     HttpServletResponse response) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("created")));
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt")));
         return postService.listAllByPage(pageable);
     }
 

@@ -7,8 +7,7 @@ CREATE TABLE user (
     password VARCHAR(255) NOT NULL,
     name VARCHAR(50) NOT NULL,
     PRIMARY KEY (id),
-    created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated DATETIME NULL
+    created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE post (
@@ -17,6 +16,9 @@ CREATE TABLE post (
     body VARCHAR(1000) NOT NULL,
     subtitle VARCHAR(250) NOT NULL,
     PRIMARY KEY (id),
-    created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated DATETIME NULL
+
+    created_by VARCHAR(50),
+    created_at VARCHAR(50),
+    modified_by VARCHAR(50),
+    modified_at VARCHAR(50)
 );

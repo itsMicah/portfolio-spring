@@ -1,11 +1,17 @@
 package com.itsMicah.app.domain;
 
+import org.hibernate.annotations.UpdateTimestamp;
+import org.springframework.data.annotation.CreatedBy;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+import java.util.Set;
 
 @Entity
 @Table(name = Post.tableName)
-public class Post {
+public class Post extends Auditable<String> {
 
     public static final String tableName = "post";
 
@@ -21,18 +27,15 @@ public class Post {
     @Column(nullable = false)
     private String body;
 
+    @Column()
     private String subtitle;
 
-    @Column(nullable = false)
-    private String created;
 
-    @Column(nullable = false)
-    private String updated;
+    public Post() { }
 
-    public Post() {}
-
-    public Post(String title, String body) {
+    public Post(String title, String body, String subtitle) {
         this.title = title;
+        this.subtitle = subtitle;
         this.body = body;
     }
 
@@ -58,12 +61,6 @@ public class Post {
 
     public String getSubtitle() { return subtitle; }
 
-    public String getCreated() { return created; }
-
     public void setSubtitle(String subtitle) { this.subtitle = subtitle; }
-
-    public String getUpdated() { return updated; }
-
-    public void setUpdated(String updated) { this.updated = updated; }
 
 }
