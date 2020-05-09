@@ -45,7 +45,6 @@ public class PostController {
     @PutMapping(value = "/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void editPost(@PathVariable Long id, @Valid @RequestBody Post post) throws InstantiationException, IllegalAccessException {
-        System.out.println("Edit POST");
         Post updatedPost = postService.getPost(id);
 
         if (updatedPost == null) {
@@ -55,6 +54,7 @@ public class PostController {
         updatedPost.setTitle(post.getTitle());
         updatedPost.setSubtitle(post.getSubtitle());
         updatedPost.setBody(post.getBody());
+        updatedPost.setVideo(post.getVideo());
 
         postService.savePost(updatedPost);
     }

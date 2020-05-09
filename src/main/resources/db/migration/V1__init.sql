@@ -14,7 +14,8 @@ CREATE TABLE post (
     id int NOT NULL AUTO_INCREMENT,
     title VARCHAR(50) NOT NULL,
     body VARCHAR(1000) NOT NULL,
-    subtitle VARCHAR(250) NOT NULL,
+    subtitle VARCHAR(250),
+    video VARCHAR(255),
     PRIMARY KEY (id),
 
     created_by VARCHAR(50),
