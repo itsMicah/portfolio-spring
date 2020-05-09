@@ -2,6 +2,7 @@ package com.itsMicah.app.controllers;
 
 import com.itsMicah.app.PostNotFoundException;
 import com.itsMicah.app.domain.Post;
+import com.itsMicah.app.exceptions.NotFoundException;
 import com.itsMicah.app.services.PostService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,31 +39,22 @@ public class PostController {
     public Post createPost(@Valid @RequestBody Post post) {
         System.out.println("Hello!");
         logger.debug("Creating post", post);
-//        response.setStatus(201);
         return postService.savePost(post);
     }
 
-    @RequestMapping(value = "/{id}",
-            method = RequestMethod.PATCH,
-            produces = {"application/json"})
+    @PutMapping(value = "/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void editPost(@PathVariable Long id, @Valid @RequestBody Post post) throws InstantiationException, IllegalAccessException {
+        System.out.println("Edit POST");
         Post updatedPost = postService.getPost(id);
 
-        Field[] fields = Post.class.getDeclaredFields();
-        Map<Object, Object> myObjectAsDict = new HashMap<>();
-        for (Field field : fields) {
-            Class<?> targetType = field.getType();
-            Object objectValue = targetType.newInstance();
-            Object value = field.get(objectValue);
-            myObjectAsDict.put(field.getName(), value);
+        if (updatedPost == null) {
+            throw new NotFoundException();
         }
 
-        myObjectAsDict.forEach((k, v) -> {
-            // use reflection to get field k on manager and set it to value k
-            Field field = ReflectionUtils.findField(Post.class, (org.springframework.util.ReflectionUtils.FieldFilter) k);
-            ReflectionUtils.setField(field, updatedPost, v);
-        });
+        updatedPost.setTitle(post.getTitle());
+        updatedPost.setSubtitle(post.getSubtitle());
+        updatedPost.setBody(post.getBody());
 
         postService.savePost(updatedPost);
     }
