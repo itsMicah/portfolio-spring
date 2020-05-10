@@ -2,17 +2,18 @@ package com.itsMicah.app.controllers;
 
 import com.itsMicah.app.domain.ApplicationUser;
 import com.itsMicah.app.repositories.ApplicationUserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/user")
 public class UserController {
+
+    Logger logger = LoggerFactory.getLogger(UserController.class);
 
     private ApplicationUserRepository applicationUserRepository;
     private BCryptPasswordEncoder bCryptPasswordEncoder;
@@ -29,4 +30,8 @@ public class UserController {
         applicationUserRepository.save(user);
     }
 
+    @GetMapping("/ping")
+    public void ping() {
+        logger.debug("PING: User is authenticated");
+    }
 }
