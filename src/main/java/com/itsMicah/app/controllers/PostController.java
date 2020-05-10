@@ -37,7 +37,6 @@ public class PostController {
 
     @PostMapping()
     public Post createPost(@Valid @RequestBody Post post) {
-        System.out.println("Hello!");
         logger.debug("Creating post", post);
         return postService.savePost(post);
     }
@@ -55,6 +54,7 @@ public class PostController {
         updatedPost.setSubtitle(post.getSubtitle());
         updatedPost.setBody(post.getBody());
         updatedPost.setVideo(post.getVideo());
+        updatedPost.setPreview(post.getPreview());
 
         postService.savePost(updatedPost);
     }

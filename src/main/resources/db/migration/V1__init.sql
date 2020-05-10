@@ -16,6 +16,7 @@ CREATE TABLE post (
     body VARCHAR(1000) NOT NULL,
     subtitle VARCHAR(250),
     video VARCHAR(255),
+    preview VARCHAR(255),
     PRIMARY KEY (id),
 
     created_by VARCHAR(50),

@@ -33,6 +33,9 @@ public class Post extends Auditable<String> {
     @Column()
     private String video;
 
+    @Column()
+    private String preview;
+
     public Post() { }
 
     public Post(String title, String body, String subtitle) {
@@ -71,6 +74,14 @@ public class Post extends Auditable<String> {
 
     public void setVideo(String video) {
         this.video = video;
+    }
+
+    public String getPreview() {
+        return preview;
+    }
+
+    public void setPreview(String preview) {
+        this.preview = preview;
     }
 
 }
