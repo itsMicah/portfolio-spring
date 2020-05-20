@@ -1,5 +1,7 @@
 DROP TABLE if exists user;
 DROP TABLE if exists post;
+DROP TABLE if exists tag;
+DROP TABLE if exists post_tag;
 
 CREATE TABLE user (
     id int NOT NULL AUTO_INCREMENT,
@@ -7,7 +9,9 @@ CREATE TABLE user (
     password VARCHAR(255) NOT NULL,
     name VARCHAR(50) NOT NULL,
     PRIMARY KEY (id),
-    created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+
+    created timestamp DEFAULT CURRENT_TIMESTAMP,
+    updated timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE post (
@@ -20,7 +24,34 @@ CREATE TABLE post (
     PRIMARY KEY (id),
 
     created_by VARCHAR(50),
-    created_at VARCHAR(50),
     modified_by VARCHAR(50),
-    modified_at VARCHAR(50)
+
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE tag (
+    id int NOT NULL AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    PRIMARY KEY (id),
+
+    UNIQUE (name),
+
+    created_by VARCHAR(50),
+    modified_by VARCHAR(50),
+
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE post_tags (
+    id int NOT NULL AUTO_INCREMENT,
+    post_id int NOT NULL,
+    tag_id int NOT NULL,
+
+    PRIMARY KEY (id),
+    UNIQUE (post_id, tag_id),
+
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );

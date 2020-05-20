@@ -2,6 +2,7 @@ package com.itsMicah.app.controllers;
 
 import com.itsMicah.app.PostNotFoundException;
 import com.itsMicah.app.domain.Post;
+import com.itsMicah.app.domain.Tag;
 import com.itsMicah.app.exceptions.NotFoundException;
 import com.itsMicah.app.services.PostService;
 import org.slf4j.Logger;
@@ -10,17 +11,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.util.ReflectionUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
-import java.lang.reflect.Field;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 
 @RestController
@@ -38,6 +34,9 @@ public class PostController {
     @PostMapping()
     public Post createPost(@Valid @RequestBody Post post) {
         logger.debug("Creating post", post);
+        for (Tag tag : post.getTags()) {
+            post.addTag(tag);
+        }
         return postService.savePost(post);
     }
 
@@ -55,6 +54,7 @@ public class PostController {
         updatedPost.setBody(post.getBody());
         updatedPost.setVideo(post.getVideo());
         updatedPost.setPreview(post.getPreview());
+        updatedPost.setTags(post.getTags());
 
         postService.savePost(updatedPost);
     }
