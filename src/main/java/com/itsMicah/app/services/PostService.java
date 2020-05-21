@@ -1,12 +1,13 @@
 package com.itsMicah.app.services;
 
-import com.itsMicah.app.PostNotFoundException;
 import com.itsMicah.app.domain.Post;
 import com.itsMicah.app.repositories.PostRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class PostService {
@@ -18,9 +19,7 @@ public class PostService {
         return postRepository.save(post);
     }
 
-    public Post getPost(long id) {
-        return postRepository.findById(id);
-    }
+    public Optional<Post> getPost(Long id) { return postRepository.findById(id); }
 
     public Page<Post> listAllByPage(Pageable pageable) { return postRepository.findAll(pageable); }
 

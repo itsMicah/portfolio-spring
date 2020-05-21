@@ -17,6 +17,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
+import java.util.Optional;
 
 
 @RestController
@@ -43,12 +44,7 @@ public class PostController {
     @PutMapping(value = "/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void editPost(@PathVariable Long id, @Valid @RequestBody Post post) throws InstantiationException, IllegalAccessException {
-        Post updatedPost = postService.getPost(id);
-
-        if (updatedPost == null) {
-            throw new NotFoundException();
-        }
-
+        Post updatedPost = postService.getPost(id).orElseThrow(() -> new NotFoundException());
         updatedPost.setTitle(post.getTitle());
         updatedPost.setSubtitle(post.getSubtitle());
         updatedPost.setBody(post.getBody());
@@ -65,10 +61,7 @@ public class PostController {
     @ResponseStatus(HttpStatus.OK)
     @ResponseBody
     public Post getPost(@PathVariable Long id) {
-        Post post = postService.getPost(id);
-        if (post == null) {
-            throw new PostNotFoundException(id);
-        }
+        Post post = postService.getPost(id).orElseThrow(() -> new NotFoundException());
         return post;
     }
 
