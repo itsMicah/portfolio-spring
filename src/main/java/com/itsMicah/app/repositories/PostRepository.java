@@ -5,9 +5,11 @@ package com.itsMicah.app.repositories;
         import org.springframework.data.domain.Pageable;
         import org.springframework.data.repository.PagingAndSortingRepository;
 
+        import java.util.Optional;
+
 public interface PostRepository extends PagingAndSortingRepository<Post, Long> {
-    Post findById(long id);
+    Optional<Post> findById(Long id);
     Page<Post> findAll(Pageable pageable);
 
-    void deleteById(long id);
+    void deleteById(Long id);
 }

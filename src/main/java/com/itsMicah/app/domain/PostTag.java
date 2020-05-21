@@ -12,41 +12,44 @@ public class PostTag {
 
     public PostTag() { }
 
-    public PostTag(long postId, long tagId) {
+    public PostTag(Long postId, Long tagId) {
         this.postId = postId;
         this.tagId = tagId;
     }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @NotNull()
     @Column(name="post_id", nullable = false)
-    private long postId;
+    private Long postId;
 
     @NotNull()
     @Column(name="tag_id", nullable = false)
-    private long tagId;
+    private Long tagId;
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public long getPostId() {
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getPostId() {
         return postId;
     }
 
-    public void setPostId(long postId) {
+    public void setPostId(Long postId) {
         this.postId = postId;
     }
 
-    public long getTagId() {
+    public Long getTagId() {
         return tagId;
     }
 
-    public void setTagId(long tagId) {
+    public void setTagId(Long tagId) {
         this.tagId = tagId;
     }
-
 }
