@@ -14,12 +14,13 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/tag")
 public class TagController {
 
-    Logger logger = LoggerFactory.getLogger(PostController.class);
+    Logger logger = LoggerFactory.getLogger(TagController.class);
 
     private TagService tagService;
     private PostService postService;
@@ -32,8 +33,9 @@ public class TagController {
     }
 
     @PostMapping("/post/{postId}")
-    public void associatePostTag(@PathVariable long postId, @Valid @RequestBody List<String> tags) {
-        Post post = this.postService.getPost(postId);
+    public void associatePostTag(@PathVariable Long postId, @Valid @RequestBody List<String> tags) {
+        logger.info("Associating tags to post");
+        Optional<Post> post = this.postService.getPost(postId);
         if (post == null) {
             throw new PostNotFoundException(postId);
         }
@@ -43,14 +45,37 @@ public class TagController {
         }
     }
 
-    private void associatePostTag(long postId, String tagName) {
+    private void associatePostTag(Long postId, String tagName) {
         Tag tag;
         tag = tagService.findTagByName( tagName );
         if (tag == null) {
             tag = new Tag(tagName);
             tag = tagService.saveTag(tag);
         }
+        logger.info("Associate Tag (" + tagName + ") to post (" + postId + ")");
         postTagService.savePostTag(postId, tag.getId());
     }
+
+    @DeleteMapping("/post/{postId}")
+    public void dissociatePostTag(@PathVariable Long postId, @Valid @RequestBody List<String> tags) {
+        Optional<Post> post = this.postService.getPost(postId);
+        if (post == null) {
+            throw new PostNotFoundException(postId);
+        }
+
+        for (String tagName : tags) {
+            dissociatePostTag(postId, tagName);
+        }
+    }
+
+    private void dissociatePostTag(Long postId, String tagName) {
+        Tag tag;
+        tag = tagService.findTagByName( tagName );
+        Long tagId = tag.getId();
+        postTagService.removePostTag(postId, tagId);
+        logger.info("Dissociate Tag (" + tagName + ") to post (" + postId + ")");
+        tagService.autoCleanUpTag(tag);
+    }
+
 
 }
