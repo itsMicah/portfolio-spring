@@ -20,7 +20,7 @@ public class Post extends Auditable<String> {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @NotNull(message = "Title is required")
     @Column(nullable = false)
@@ -75,7 +75,7 @@ public class Post extends Auditable<String> {
         this.body = body;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
