@@ -1,4 +1,4 @@
-package com.itsMicah.app;
+package com.itsMicah.app.exceptions;
 
 public class PostNotFoundException extends RuntimeException {
     public PostNotFoundException(Long id) {

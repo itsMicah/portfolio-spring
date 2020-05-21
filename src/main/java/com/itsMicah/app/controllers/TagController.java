@@ -1,10 +1,9 @@
 package com.itsMicah.app.controllers;
 
-import com.itsMicah.app.PostNotFoundException;
+import com.itsMicah.app.exceptions.PostNotFoundException;
 import com.itsMicah.app.domain.Post;
-import com.itsMicah.app.domain.PostTag;
 import com.itsMicah.app.domain.Tag;
-import com.itsMicah.app.exceptions.NotFoundException;
+import com.itsMicah.app.exceptions.TagNotFoundException;
 import com.itsMicah.app.services.PostService;
 import com.itsMicah.app.services.PostTagService;
 import com.itsMicah.app.services.TagService;
@@ -58,11 +57,7 @@ public class TagController {
 
     @DeleteMapping("/post/{postId}")
     public void dissociatePostTag(@PathVariable Long postId, @Valid @RequestBody List<String> tags) {
-        Optional<Post> post = this.postService.getPost(postId);
-        if (post == null) {
-            throw new PostNotFoundException(postId);
-        }
-
+        Post post = this.postService.getPost(postId).orElseThrow(() -> new PostNotFoundException(postId));
         for (String tagName : tags) {
             dissociatePostTag(postId, tagName);
         }
@@ -77,5 +72,19 @@ public class TagController {
         tagService.autoCleanUpTag(tag);
     }
 
+    @GetMapping("/{tagId}")
+    public Tag getTag(@PathVariable Long tagId) {
+        logger.info("Get Tag (" + tagId + ")");
+        return this.tagService.getTag(tagId).orElseThrow(() -> new TagNotFoundException(tagId));
+    }
+
+
+    @PutMapping("/{tagId}")
+    public void editTag(@PathVariable Long tagId, @Valid @RequestBody Tag editedTag) {
+        Tag tag = this.tagService.getTag(tagId).orElseThrow(() -> new TagNotFoundException(tagId));
+        logger.info("Editing Tag name from (" + tag.getName() + ") to (" + editedTag.getName() + ")");
+        tag.setName(editedTag.getName());
+        tagService.saveTag(tag);
+    }
 
 }

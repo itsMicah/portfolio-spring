@@ -1,6 +1,5 @@
 package com.itsMicah.app.controllers;
 
-import com.itsMicah.app.PostNotFoundException;
 import com.itsMicah.app.domain.Post;
 import com.itsMicah.app.domain.Tag;
 import com.itsMicah.app.exceptions.NotFoundException;
@@ -17,7 +16,6 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
-import java.util.Optional;
 
 
 @RestController
