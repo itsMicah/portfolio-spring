@@ -1,6 +1,7 @@
 # added by micah
 .mvn/
 .idea/
+*.txt
 
 HELP.md
 target/
