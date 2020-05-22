@@ -17,14 +17,19 @@ public class TagService {
 
     Logger logger = LoggerFactory.getLogger(TagService.class);
 
-    @Autowired
     PostTagService postTagService;
 
-    @Autowired
     TagRepository tagRepository;
 
-    @Autowired
     PostTagRepository postTagRepository;
+
+    public TagService() { }
+
+    public TagService(PostTagService postTagService, TagRepository tagRepository, PostTagRepository postTagRepository) {
+        this.postTagService = postTagService;
+        this.tagRepository = tagRepository;
+        this.postTagRepository = postTagRepository;
+    }
 
     public Tag saveTag(Tag tag) {
         return tagRepository.save(tag);
