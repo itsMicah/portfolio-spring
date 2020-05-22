@@ -18,6 +18,9 @@ public class TagService {
     Logger logger = LoggerFactory.getLogger(TagService.class);
 
     @Autowired
+    PostTagService postTagService;
+
+    @Autowired
     TagRepository tagRepository;
 
     @Autowired
@@ -41,5 +44,25 @@ public class TagService {
             logger.info("autoCleanUpTag - Removing tag - No more associations ");
             deleteTag(tag.getId());
         }
+    }
+
+    public void dissociatePostTag(Long postId, String tagName) {
+        Tag tag;
+        tag = findTagByName( tagName );
+        Long tagId = tag.getId();
+        postTagService.removePostTag(postId, tagId);
+        logger.info("Dissociate Tag (" + tagName + ") to post (" + postId + ")");
+        autoCleanUpTag(tag);
+    }
+
+    public void associatePostTag(Long postId, String tagName) {
+        Tag tag;
+        tag = findTagByName( tagName );
+        if (tag == null) {
+            tag = new Tag(tagName);
+            tag = saveTag(tag);
+        }
+        logger.info("Associate Tag (" + tagName + ") to post (" + postId + ")");
+        postTagService.savePostTag(postId, tag.getId());
     }
 }

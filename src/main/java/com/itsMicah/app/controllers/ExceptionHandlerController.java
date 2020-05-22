@@ -2,6 +2,7 @@ package com.itsMicah.app.controllers;
 
 import com.itsMicah.app.exceptions.PostNotFoundException;
 import com.itsMicah.app.domain.ErrorResponse;
+import com.itsMicah.app.exceptions.TagNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -16,6 +17,13 @@ public class ExceptionHandlerController extends ResponseEntityExceptionHandler {
     @ResponseStatus(value = HttpStatus.NOT_FOUND)
     @ResponseBody
     public ErrorResponse handlePostNotFoundException(PostNotFoundException exception) {
+        return new ErrorResponse(404, exception.getMessage());
+    }
+
+    @ExceptionHandler(TagNotFoundException.class)
+    @ResponseStatus(value = HttpStatus.NOT_FOUND)
+    @ResponseBody
+    public ErrorResponse handleTagNotFoundException(TagNotFoundException exception) {
         return new ErrorResponse(404, exception.getMessage());
     }
 }

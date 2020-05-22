@@ -40,36 +40,16 @@ public class TagController {
         }
 
         for (String tagName : tags) {
-            associatePostTag(postId, tagName);
+            tagService.associatePostTag(postId, tagName);
         }
-    }
-
-    private void associatePostTag(Long postId, String tagName) {
-        Tag tag;
-        tag = tagService.findTagByName( tagName );
-        if (tag == null) {
-            tag = new Tag(tagName);
-            tag = tagService.saveTag(tag);
-        }
-        logger.info("Associate Tag (" + tagName + ") to post (" + postId + ")");
-        postTagService.savePostTag(postId, tag.getId());
     }
 
     @DeleteMapping("/post/{postId}")
     public void dissociatePostTag(@PathVariable Long postId, @Valid @RequestBody List<String> tags) {
         Post post = this.postService.getPost(postId).orElseThrow(() -> new PostNotFoundException(postId));
         for (String tagName : tags) {
-            dissociatePostTag(postId, tagName);
+            tagService.dissociatePostTag(postId, tagName);
         }
-    }
-
-    private void dissociatePostTag(Long postId, String tagName) {
-        Tag tag;
-        tag = tagService.findTagByName( tagName );
-        Long tagId = tag.getId();
-        postTagService.removePostTag(postId, tagId);
-        logger.info("Dissociate Tag (" + tagName + ") to post (" + postId + ")");
-        tagService.autoCleanUpTag(tag);
     }
 
     @GetMapping("/{tagId}")
@@ -77,7 +57,6 @@ public class TagController {
         logger.info("Get Tag (" + tagId + ")");
         return this.tagService.getTag(tagId).orElseThrow(() -> new TagNotFoundException(tagId));
     }
-
 
     @PutMapping("/{tagId}")
     public void editTag(@PathVariable Long tagId, @Valid @RequestBody Tag editedTag) {
