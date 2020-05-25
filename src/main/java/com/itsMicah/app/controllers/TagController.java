@@ -5,7 +5,6 @@ import com.itsMicah.app.domain.Post;
 import com.itsMicah.app.domain.Tag;
 import com.itsMicah.app.exceptions.TagNotFoundException;
 import com.itsMicah.app.services.PostService;
-import com.itsMicah.app.services.PostTagService;
 import com.itsMicah.app.services.TagService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,14 +20,14 @@ public class TagController {
 
     Logger logger = LoggerFactory.getLogger(TagController.class);
 
-    private TagService tagService;
-    private PostService postService;
-    private PostTagService postTagService;
+    public TagService tagService;
+    public PostService postService;
 
-    public TagController(TagService tagService, PostService postService, PostTagService postTagService) {
+    public TagController() { }
+
+    public TagController(TagService tagService, PostService postService) {
         this.tagService = tagService;
         this.postService = postService;
-        this.postTagService = postTagService;
     }
 
     @PostMapping("/post/{postId}")
@@ -46,7 +45,10 @@ public class TagController {
 
     @DeleteMapping("/post/{postId}")
     public void dissociatePostTag(@PathVariable Long postId, @Valid @RequestBody List<String> tags) {
-        Post post = this.postService.getPost(postId).orElseThrow(() -> new PostNotFoundException(postId));
+        Optional<Post> post = this.postService.getPost(postId);
+        if (post == null) {
+            throw new PostNotFoundException(postId);
+        }
         for (String tagName : tags) {
             tagService.dissociatePostTag(postId, tagName);
         }
@@ -55,7 +57,11 @@ public class TagController {
     @GetMapping("/{tagId}")
     public Tag getTag(@PathVariable Long tagId) {
         logger.info("Get Tag (" + tagId + ")");
-        return this.tagService.getTag(tagId).orElseThrow(() -> new TagNotFoundException(tagId));
+        Optional<Tag> tag = this.tagService.getTag(tagId);
+        if (! tag.isPresent()) {
+            throw new TagNotFoundException(tagId);
+        }
+        return tag.get();
     }
 
     @PutMapping("/{tagId}")

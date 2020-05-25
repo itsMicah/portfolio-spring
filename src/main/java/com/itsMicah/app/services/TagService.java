@@ -17,16 +17,13 @@ public class TagService {
 
     Logger logger = LoggerFactory.getLogger(TagService.class);
 
-    PostTagService postTagService;
-
     TagRepository tagRepository;
 
     PostTagRepository postTagRepository;
 
     public TagService() { }
 
-    public TagService(PostTagService postTagService, TagRepository tagRepository, PostTagRepository postTagRepository) {
-        this.postTagService = postTagService;
+    public TagService(TagRepository tagRepository, PostTagRepository postTagRepository) {
         this.tagRepository = tagRepository;
         this.postTagRepository = postTagRepository;
     }
@@ -55,19 +52,30 @@ public class TagService {
         Tag tag;
         tag = findTagByName( tagName );
         Long tagId = tag.getId();
-        postTagService.removePostTag(postId, tagId);
-        logger.info("Dissociate Tag (" + tagName + ") to post (" + postId + ")");
+        removePostTag(postId, tagId);
+        logger.info("Dissociate Tag (" + tagName + ") toe post (" + postId + ")");
         autoCleanUpTag(tag);
     }
 
     public void associatePostTag(Long postId, String tagName) {
-        Tag tag;
-        tag = findTagByName( tagName );
+        Tag tag = findTagByName( tagName );
+        logger.info(tag.toString());
         if (tag == null) {
             tag = new Tag(tagName);
             tag = saveTag(tag);
         }
         logger.info("Associate Tag (" + tagName + ") to post (" + postId + ")");
-        postTagService.savePostTag(postId, tag.getId());
+        logger.info(tag.toString());
+        savePostTag(postId, tag.getId());
+    }
+
+    public PostTag savePostTag(Long postId, Long tagId) {
+        PostTag postTag = new PostTag(postId, tagId);
+        return postTagRepository.save(postTag);
+    }
+
+    public void removePostTag(Long postId, Long tagId) {
+        PostTag postTag = postTagRepository.findPostTagByRelation(postId, tagId);
+        postTagRepository.deleteById(postTag.getId());
     }
 }
