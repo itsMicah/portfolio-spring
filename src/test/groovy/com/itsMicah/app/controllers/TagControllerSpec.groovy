@@ -1,4 +1,4 @@
-package com.itsMicah.app.services
+package com.itsMicah.app.controllers
 
 import com.itsMicah.app.controllers.TagController
 import com.itsMicah.app.domain.Post
@@ -8,6 +8,8 @@ import com.itsMicah.app.exceptions.PostNotFoundException
 import com.itsMicah.app.exceptions.TagNotFoundException
 import com.itsMicah.app.repositories.PostTagRepository
 import com.itsMicah.app.repositories.TagRepository
+import com.itsMicah.app.services.PostService
+import com.itsMicah.app.services.TagService
 import spock.lang.Specification
 
 class TagControllerSpec extends Specification {

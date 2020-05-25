@@ -11,7 +11,7 @@ public interface TagRepository extends PagingAndSortingRepository<Tag, Long> {
     Optional<Tag> findById(Long id);
 
 //    @Query("SELECT n FROM tag WHERE name = :name")
-    Tag findByName(String name);
+    Optional<Tag> findByName(String name);
 
     Page<Tag> findAll(Pageable pageable);
 

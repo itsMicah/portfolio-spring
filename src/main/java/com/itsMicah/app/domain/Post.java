@@ -1,16 +1,10 @@
 package com.itsMicah.app.domain;
 
-import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.data.annotation.CreatedBy;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @Entity
 @Table(name = Post.tableName)
@@ -39,6 +33,17 @@ public class Post extends Auditable<String> {
     @Column()
     private String preview;
 
+    @Transient
+    private List<String> labelTags;
+
+    public List<String> getLabelTags() {
+        return labelTags;
+    }
+
+    public void setLabelTags(List<String> labelTags) {
+        this.labelTags = labelTags;
+    }
+
     public Set<Tag> getTags() {
         return tags;
     }
@@ -56,16 +61,6 @@ public class Post extends Auditable<String> {
             joinColumns = { @JoinColumn(name = "post_id") },
             inverseJoinColumns = { @JoinColumn(name = "tag_id") })
     private Set<Tag> tags = new HashSet<>();
-
-    public void addTag(Tag tag) {
-        tags.add(tag);
-        tag.getPosts().add(this);
-    }
-
-    public void removeTag(Tag tag) {
-        tags.remove(tag);
-        tag.getPosts().remove(this);
-    }
 
     public Post() { }
 

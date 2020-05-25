@@ -1,12 +1,12 @@
 package com.itsMicah.app.services;
 
+import com.itsMicah.app.domain.Post;
 import com.itsMicah.app.domain.PostTag;
 import com.itsMicah.app.domain.Tag;
 import com.itsMicah.app.repositories.PostTagRepository;
 import com.itsMicah.app.repositories.TagRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -36,7 +36,7 @@ public class TagService {
         return tagRepository.findById(id);
     }
 
-    public Tag findTagByName(String name) { return tagRepository.findByName(name); }
+    public Optional<Tag> findTagByName(String name) { return tagRepository.findByName(name); }
 
     public void deleteTag(Long id) { tagRepository.deleteById(id); }
 
@@ -48,24 +48,34 @@ public class TagService {
         }
     }
 
+    public void updatePostTags(List<String> labelTags, Post post) {
+        postTagRepository.deletePostTagsByPostId(post.getId());
+        if (labelTags != null) {
+            for (String tagName : labelTags) {
+                associatePostTag(post.getId(), tagName);
+            }
+        }
+    }
+
     public void dissociatePostTag(Long postId, String tagName) {
-        Tag tag;
+        Optional<Tag> tag;
         tag = findTagByName( tagName );
-        Long tagId = tag.getId();
+        Long tagId = tag.get().getId();
         removePostTag(postId, tagId);
         logger.info("Dissociate Tag (" + tagName + ") toe post (" + postId + ")");
-        autoCleanUpTag(tag);
+        autoCleanUpTag(tag.get());
     }
 
     public void associatePostTag(Long postId, String tagName) {
-        Tag tag = findTagByName( tagName );
-        logger.info(tag.toString());
-        if (tag == null) {
+        Optional<Tag> optionalTag = findTagByName( tagName );
+        Tag tag;
+        if (optionalTag.isPresent()) {
+            tag = optionalTag.get();
+        } else {
             tag = new Tag(tagName);
             tag = saveTag(tag);
         }
         logger.info("Associate Tag (" + tagName + ") to post (" + postId + ")");
-        logger.info(tag.toString());
         savePostTag(postId, tag.getId());
     }
 
@@ -75,7 +85,9 @@ public class TagService {
     }
 
     public void removePostTag(Long postId, Long tagId) {
-        PostTag postTag = postTagRepository.findPostTagByRelation(postId, tagId);
-        postTagRepository.deleteById(postTag.getId());
+        Optional<PostTag> postTag = postTagRepository.findPostTagByRelation(postId, tagId);
+        if (postTag.isPresent()) {
+            postTagRepository.deleteById(postTag.get().getId());
+        }
     }
 }
