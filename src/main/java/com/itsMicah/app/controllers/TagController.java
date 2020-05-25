@@ -8,6 +8,7 @@ import com.itsMicah.app.services.PostService;
 import com.itsMicah.app.services.TagService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -25,6 +26,7 @@ public class TagController {
 
     public TagController() { }
 
+    @Autowired
     public TagController(TagService tagService, PostService postService) {
         this.tagService = tagService;
         this.postService = postService;

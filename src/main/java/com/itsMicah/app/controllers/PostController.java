@@ -10,6 +10,7 @@ import com.itsMicah.app.services.PostService;
 import com.itsMicah.app.services.TagService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
@@ -32,6 +33,7 @@ public class PostController {
 
     public PostController() { }
 
+    @Autowired
     public PostController(PostService postService, TagService tagService) {
         this.postService = postService;
         this.tagService = tagService;
@@ -44,7 +46,7 @@ public class PostController {
 
         post = postService.savePost(post);
         Long postId = post.getId();
-        tagService.updatePostTags(labelTags, post);
+        tagService.updatePostTags(labelTags, postId);
 
         return postId;
     }
@@ -66,7 +68,7 @@ public class PostController {
 
         postService.savePost(updatedPost);
 
-        tagService.updatePostTags(post.getLabelTags(), updatedPost);
+        tagService.updatePostTags(post.getLabelTags(), id);
     }
 
     @RequestMapping(value = "/{id}", method = RequestMethod.GET, produces = {"application/json"})

@@ -7,6 +7,7 @@ import com.itsMicah.app.repositories.PostTagRepository;
 import com.itsMicah.app.repositories.TagRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,6 +24,7 @@ public class TagService {
 
     public TagService() { }
 
+    @Autowired
     public TagService(TagRepository tagRepository, PostTagRepository postTagRepository) {
         this.tagRepository = tagRepository;
         this.postTagRepository = postTagRepository;
@@ -48,11 +50,11 @@ public class TagService {
         }
     }
 
-    public void updatePostTags(List<String> labelTags, Post post) {
-        postTagRepository.deletePostTagsByPostId(post.getId());
+    public void updatePostTags(List<String> labelTags, Long postId) {
+        postTagRepository.deletePostTagsByPostId(postId);
         if (labelTags != null) {
             for (String tagName : labelTags) {
-                associatePostTag(post.getId(), tagName);
+                associatePostTag(postId, tagName);
             }
         }
     }
