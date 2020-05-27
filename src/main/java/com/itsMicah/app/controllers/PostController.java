@@ -1,11 +1,7 @@
 package com.itsMicah.app.controllers;
 
 import com.itsMicah.app.domain.Post;
-import com.itsMicah.app.domain.PostTag;
-import com.itsMicah.app.domain.Tag;
-import com.itsMicah.app.exceptions.NotFoundException;
 import com.itsMicah.app.exceptions.PostNotFoundException;
-import com.itsMicah.app.exceptions.TagNotFoundException;
 import com.itsMicah.app.services.PostService;
 import com.itsMicah.app.services.TagService;
 import org.slf4j.Logger;
@@ -98,21 +94,15 @@ public class PostController {
         return postService.listAllByPage(pageable);
     }
 
-//    @PostMapping(params = { "page", "size" }, value = "/search")
-//    public Page<Post> searchPosts(@RequestParam(name = "page", defaultValue = "0", required = false) int page,
-//                                    @RequestParam(name = "size", defaultValue = "10", required = false) int size, UriComponentsBuilder uriBuilder,
-//                                    HttpServletResponse response) {
-//        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt")));
-//        return postService.listAllByPage(pageable, Example.of(new Tag()));
-//    }
-
-
     @PostMapping("/search")
-    public void searchPosts(@Valid @RequestBody List<String> tags) {
-        for (String tag : tags) {
-
-        }
+    public Page<Post> searchPosts(
+            @Valid @RequestBody List<String> tags,
+            @RequestParam(name = "page", defaultValue = "0", required = false) int page,
+            @RequestParam(name = "size", defaultValue = "10", required = false) int size, UriComponentsBuilder uriBuilder,
+            HttpServletResponse response
+    ) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt")));
+        return postService.searchAllByPage(pageable, tags);
     }
-
 
 }
