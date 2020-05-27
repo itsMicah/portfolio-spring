@@ -36,7 +36,7 @@ public class TagController {
     public void associatePostTag(@PathVariable Long postId, @Valid @RequestBody List<String> tags) {
         logger.info("Associating tags to post");
         Optional<Post> post = this.postService.getPost(postId);
-        if (post == null) {
+        if (! post.isPresent()) {
             throw new PostNotFoundException(postId);
         }
 
@@ -48,7 +48,7 @@ public class TagController {
     @DeleteMapping("/post/{postId}")
     public void dissociatePostTag(@PathVariable Long postId, @Valid @RequestBody List<String> tags) {
         Optional<Post> post = this.postService.getPost(postId);
-        if (post == null) {
+        if (! post.isPresent()) {
             throw new PostNotFoundException(postId);
         }
         for (String tagName : tags) {
