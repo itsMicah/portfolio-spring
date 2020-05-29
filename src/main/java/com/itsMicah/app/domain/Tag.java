@@ -37,6 +37,15 @@ public class Tag extends Auditable<String> {
     @JsonIgnore()
     private Set<Post> posts = new HashSet<>();
 
+    @ManyToMany(fetch = FetchType.LAZY,
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE
+            },
+            mappedBy = "tags")
+    @JsonIgnore()
+    private Set<File> files = new HashSet<>();
+
     public Set<Post> getPosts() {
         return posts;
     }
@@ -55,5 +64,13 @@ public class Tag extends Auditable<String> {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public Set<File> getFiles() {
+        return files;
+    }
+
+    public void setFiles(Set<File> files) {
+        this.files = files;
     }
 }
