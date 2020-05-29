@@ -55,3 +55,29 @@ CREATE TABLE post_tags (
     created_at timestamp DEFAULT CURRENT_TIMESTAMP,
     modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
+
+CREATE TABLE file (
+    id int NOT NULL AUTO_INCREMENT,
+
+    name VARCHAR(50),
+    type VARCHAR(50),
+    description VARCHAR(250),
+    data VARCHAR(500),
+
+    PRIMARY KEY (id),
+
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE file_tags (
+    id int NOT NULL AUTO_INCREMENT,
+    file_id int NOT NULL,
+    tag_id int NOT NULL,
+
+    PRIMARY KEY (id),
+    UNIQUE (file_id, tag_id),
+
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
