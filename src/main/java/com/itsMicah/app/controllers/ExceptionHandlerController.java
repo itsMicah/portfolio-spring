@@ -1,5 +1,6 @@
 package com.itsMicah.app.controllers;
 
+import com.itsMicah.app.exceptions.FileNotFoundException;
 import com.itsMicah.app.exceptions.PostNotFoundException;
 import com.itsMicah.app.domain.ErrorResponse;
 import com.itsMicah.app.exceptions.TagNotFoundException;
@@ -24,6 +25,13 @@ public class ExceptionHandlerController extends ResponseEntityExceptionHandler {
     @ResponseStatus(value = HttpStatus.NOT_FOUND)
     @ResponseBody
     public ErrorResponse handleTagNotFoundException(TagNotFoundException exception) {
+        return new ErrorResponse(404, exception.getMessage());
+    }
+
+    @ExceptionHandler(FileNotFoundException.class)
+    @ResponseStatus(value = HttpStatus.NOT_FOUND)
+    @ResponseBody
+    public ErrorResponse handleFileNotFoundException(FileNotFoundException exception) {
         return new ErrorResponse(404, exception.getMessage());
     }
 }
