@@ -15,7 +15,6 @@ public interface PostRepository extends PagingAndSortingRepository<Post, Long> {
 
     void deleteById(Long id);
 
-    @Query("SELECT DISTINCT p FROM Post p JOIN Tag t ON t.name IN :tags JOIN PostTag pt ON pt.postId = p.id")
-
+    @Query("SELECT DISTINCT p FROM Post p JOIN Tag t ON t.name IN :tags JOIN PostTag pt ON pt.postId = p.id AND t.id = pt.tagId")
     Page<Post> searchPostsByTags(Pageable pageable, List<String> tags);
 }
