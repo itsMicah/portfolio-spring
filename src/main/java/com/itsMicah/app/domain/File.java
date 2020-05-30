@@ -1,5 +1,7 @@
 package com.itsMicah.app.domain;
 
+import org.apache.commons.io.FilenameUtils;
+
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import java.util.HashSet;
@@ -7,7 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 @Entity
-@Table(name = Post.tableName)
+@Table(name = File.tableName)
 public class File {
 
     public static final String tableName = "file";
@@ -24,14 +26,12 @@ public class File {
     @Column()
     private String type;
 
-    @NotNull(message = "Description is required")
     @Column()
     private String description;
 
-    @Lob
-    @NotNull(message = "Data is required")
+    @NotNull(message = "Location is required")
     @Column()
-    private byte[] data;
+    private String location;
 
     @Transient
     private List<String> labelTags;
@@ -48,12 +48,16 @@ public class File {
 
     public File() { }
 
-    public File(String name, String type, byte[] data) {
-        this.name = name;
+    public File(String baseName, String type, String description) {
+        this.name = baseName;
         this.type = type;
-        this.data = data;
+        this.description = description;
     }
 
+    public File(String name, String type) {
+        this.name = name;
+        this.type = type;
+    }
 
     public Long getId() {
         return id;
@@ -99,15 +103,15 @@ public class File {
         this.tags = tags;
     }
 
-    public byte[] getData() {
-        return data;
+    public String getLocation() {
+        return location;
     }
 
-    public void setData(byte[] data) {
-        this.data = data;
+    public void setLocation(String location) {
+        this.location = location;
     }
 
     public String getFileName() {
-        return name + type;
+        return name + "." + type;
     }
 }
