@@ -1,8 +1,9 @@
 package com.itsMicah.app.services;
 
-import com.itsMicah.app.domain.Post;
+import com.itsMicah.app.domain.FileTag;
 import com.itsMicah.app.domain.PostTag;
 import com.itsMicah.app.domain.Tag;
+import com.itsMicah.app.repositories.FileTagRepository;
 import com.itsMicah.app.repositories.PostTagRepository;
 import com.itsMicah.app.repositories.TagRepository;
 import org.slf4j.Logger;
@@ -21,13 +22,15 @@ public class TagService {
     TagRepository tagRepository;
 
     PostTagRepository postTagRepository;
+    FileTagRepository fileTagRepository;
 
     public TagService() { }
 
     @Autowired
-    public TagService(TagRepository tagRepository, PostTagRepository postTagRepository) {
+    public TagService(TagRepository tagRepository, PostTagRepository postTagRepository, FileTagRepository fileTagRepository) {
         this.tagRepository = tagRepository;
         this.postTagRepository = postTagRepository;
+        this.fileTagRepository = fileTagRepository;
     }
 
     public Tag saveTag(Tag tag) {
@@ -68,7 +71,7 @@ public class TagService {
         autoCleanUpTag(tag.get());
     }
 
-    public void associatePostTag(Long postId, String tagName) {
+    public Tag getOrCreateTag(String tagName) {
         Optional<Tag> optionalTag = findTagByName( tagName );
         Tag tag;
         if (optionalTag.isPresent()) {
@@ -77,19 +80,45 @@ public class TagService {
             tag = new Tag(tagName);
             tag = saveTag(tag);
         }
+        return tag;
+    }
+
+    public void associatePostTag(Long postId, String tagName) {
+        Tag tag  = getOrCreateTag(tagName);
         logger.info("Associate Tag (" + tagName + ") to post (" + postId + ")");
         savePostTag(postId, tag.getId());
     }
 
-    public PostTag savePostTag(Long postId, Long tagId) {
+    public void savePostTag(Long postId, Long tagId) {
         PostTag postTag = new PostTag(postId, tagId);
-        return postTagRepository.save(postTag);
+        postTagRepository.save(postTag);
     }
 
     public void removePostTag(Long postId, Long tagId) {
         Optional<PostTag> postTag = postTagRepository.findPostTagByRelation(postId, tagId);
-        if (postTag.isPresent()) {
-            postTagRepository.deleteById(postTag.get().getId());
+        postTag.ifPresent(tag -> postTagRepository.deleteById(tag.getId()));
+    }
+
+    public void updateFileTags(List<String> labelTags, Long fileId) {
+        fileTagRepository.deleteFileTagsByFileId(fileId);
+        if (labelTags != null) {
+            for (String tagName : labelTags) {
+                associateFileTag(fileId, tagName);
+            }
         }
     }
+
+    public void associateFileTag(Long fileId, String tagName) {
+        Tag tag  = getOrCreateTag(tagName);
+
+        logger.info("Associate Tag (" + tagName + ") to file (" + fileId + ")");
+
+        saveFileTag(fileId, tag.getId());
+    }
+
+    public void saveFileTag(Long fileId, Long tagId) {
+        FileTag fileTag = new FileTag(fileId, tagId);
+        fileTagRepository.save(fileTag);
+    }
+
 }
