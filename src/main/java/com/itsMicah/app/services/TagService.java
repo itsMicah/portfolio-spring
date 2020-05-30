@@ -1,6 +1,7 @@
 package com.itsMicah.app.services;
 
 import com.itsMicah.app.domain.FileTag;
+import com.itsMicah.app.domain.Post;
 import com.itsMicah.app.domain.PostTag;
 import com.itsMicah.app.domain.Tag;
 import com.itsMicah.app.repositories.FileTagRepository;
@@ -10,6 +11,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLIntegrityConstraintViolationException;
@@ -35,6 +38,10 @@ public class TagService {
         this.fileTagRepository = fileTagRepository;
     }
 
+    public Page<Tag> listAllByPage(Pageable pageable) {
+        return tagRepository.findAll(pageable);
+    }
+
     public Tag saveTag(Tag tag) {
         try {
             return tagRepository.save(tag);
@@ -56,7 +63,8 @@ public class TagService {
 
     public void autoCleanUpTag(Tag tag) {
         List<PostTag> postTags = postTagRepository.findPostTagsById(tag.getId());
-        if (postTags.isEmpty()) {
+        List<FileTag> fileTags = fileTagRepository.findFileTagsById(tag.getId());
+        if (postTags.isEmpty() && fileTags.isEmpty()) {
             logger.info("autoCleanUpTag - Removing tag - No more associations ");
             deleteTag(tag.getId());
         }
@@ -76,7 +84,7 @@ public class TagService {
         tag = findTagByName( tagName );
         Long tagId = tag.get().getId();
         removePostTag(postId, tagId);
-        logger.info("Dissociate Tag (" + tagName + ") toe post (" + postId + ")");
+        logger.info("Dissociate Tag (" + tagName + ") from post (" + postId + ")");
         autoCleanUpTag(tag.get());
     }
 
@@ -125,6 +133,16 @@ public class TagService {
         saveFileTag(fileId, tag.getId());
     }
 
+    public void dissociateFileTag(Long fileId, String tagName) {
+        Optional<Tag> tag;
+        tag = findTagByName( tagName );
+        Long tagId = tag.get().getId();
+        removeFileTag(fileId, tagId);
+        logger.info("Dissociate Tag (" + tagName + ") from file (" + fileId + ")");
+        autoCleanUpTag(tag.get());
+    }
+
+
     public void saveFileTag(Long fileId, Long tagId) {
         try {
             FileTag fileTag = new FileTag(fileId, tagId);
@@ -134,6 +152,11 @@ public class TagService {
                 String.format("Tag %s is already associated to file %s", tagId, fileId), e
             );
         }
+    }
+
+    public void removeFileTag(Long fileId, Long tagId) {
+        Optional<FileTag> fileTag = fileTagRepository.findFileTagByRelation(fileId, tagId);
+        fileTag.ifPresent(tag -> fileTagRepository.deleteById(tag.getId()));
     }
 
 }
