@@ -8,7 +8,7 @@ import javax.validation.constraints.NotNull;
 @Table(name = FileTag.tableName)
 public class FileTag {
 
-    public static final String tableName = "post_tags";
+    public static final String tableName = "file_tags";
 
     public FileTag() { }
 
