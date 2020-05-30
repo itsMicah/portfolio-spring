@@ -62,7 +62,7 @@ CREATE TABLE file (
     name VARCHAR(50),
     type VARCHAR(50),
     description VARCHAR(250),
-    data VARCHAR(500),
+    location VARCHAR(500),
 
     PRIMARY KEY (id),
 
