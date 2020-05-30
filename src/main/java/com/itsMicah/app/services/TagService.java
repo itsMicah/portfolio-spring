@@ -107,8 +107,14 @@ public class TagService {
     }
 
     public void savePostTag(Long postId, Long tagId) {
-        PostTag postTag = new PostTag(postId, tagId);
-        postTagRepository.save(postTag);
+        try {
+            PostTag postTag = new PostTag(postId, tagId);
+            postTagRepository.save(postTag);
+        } catch(DataIntegrityViolationException e) {
+            logger.error(
+                String.format("Tag %s is already associated to file %s", tagId, postId), e
+            );
+        }
     }
 
     public void removePostTag(Long postId, Long tagId) {
