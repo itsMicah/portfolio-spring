@@ -1,6 +1,7 @@
 package com.itsMicah.app.services;
 
 import com.itsMicah.app.domain.File;
+import com.itsMicah.app.exceptions.FileNotFoundException;
 import com.itsMicah.app.repositories.FileRepository;
 import lombok.SneakyThrows;
 import org.apache.commons.io.FilenameUtils;
@@ -60,6 +61,25 @@ public class FileService {
                 String.format("Error storing file: %s", fileName), e
             );
             return null;
+        }
+    }
+
+    public void deleteFile(Long id) {
+        try {
+            Optional<File> file = getFile(id);
+
+            if (! file.isPresent()) {
+                throw new FileNotFoundException(id);
+            }
+
+            Path path = Paths.get(file.get().getLocation());
+            Files.delete(path);
+
+            fileRepository.deleteById(id);
+        } catch (IOException e) {
+            logger.error(
+                    String.format("Error deleting file by ID %s", id), e
+            );
         }
     }
 }

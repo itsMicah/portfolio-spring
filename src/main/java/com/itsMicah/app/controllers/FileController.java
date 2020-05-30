@@ -89,4 +89,12 @@ public class FileController {
         tagService.updateFileTags(file.getLabelTags(), id);
     }
 
+    @RequestMapping(value = "/{id}", method = RequestMethod.DELETE, produces = {"application/json"})
+    @ResponseStatus(HttpStatus.OK)
+    @ResponseBody
+    public boolean deleteFile(@PathVariable Long id) {
+        fileService.deleteFile(id);
+        return true;
+    }
+
 }
