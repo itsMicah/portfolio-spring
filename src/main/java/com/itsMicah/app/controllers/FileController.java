@@ -1,11 +1,22 @@
 package com.itsMicah.app.controllers;
 
+import com.itsMicah.app.domain.File;
+import com.itsMicah.app.exceptions.FileNotFoundException;
 import com.itsMicah.app.services.FileService;
+import com.itsMicah.app.services.TagService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import javax.validation.Valid;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Stream;
 
 @RestController
 @RequestMapping("/file")
@@ -14,12 +25,48 @@ public class FileController {
     Logger logger = LoggerFactory.getLogger(FileController.class);
 
     public FileService fileService;
+    public TagService tagService;
 
     public FileController() { }
 
     @Autowired
-    public FileController(FileService fileService) {
+    public FileController(FileService fileService, TagService tagService) {
         this.fileService = fileService;
+        this.tagService = tagService;
+    }
+
+    @PostMapping()
+    public Long createFile(
+            @RequestParam("fileData") MultipartFile fileData,
+            @RequestParam(value = "description", required = false) String description,
+            @RequestParam(value = "tagStringList", required = false) String tagStringList) {
+        logger.info("Creating a new file");
+
+        List<String> labelTags = Arrays.asList(tagStringList.toLowerCase().trim().split(","));
+
+        File file = fileService.generateNewFile(fileData, description);
+
+        Path path = fileService.storeFile(fileData);
+        file.setLocation(path.toString());
+
+        file = fileService.saveFile(file);
+        Long fileId = file.getId();
+
+        tagService.updateFileTags(labelTags, fileId);
+
+        return fileId;
+    }
+
+    @RequestMapping(value = "/{id}", method = RequestMethod.GET, produces = {"application/json"})
+    @ResponseStatus(HttpStatus.OK)
+    @ResponseBody
+    public File getFile(@PathVariable Long id) {
+        Optional<File> file = fileService.getFile(id);
+        if (! file.isPresent()) {
+            throw new FileNotFoundException(id);
+        }
+
+        return file.get();
     }
 
 }
