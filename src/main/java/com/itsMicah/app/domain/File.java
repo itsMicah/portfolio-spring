@@ -4,6 +4,7 @@ import org.apache.commons.io.FilenameUtils;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -35,6 +36,8 @@ public class File {
 
     @Transient
     private List<String> labelTags;
+
+    private Date createdAt;
 
     @ManyToMany(fetch = FetchType.LAZY,
             cascade = {

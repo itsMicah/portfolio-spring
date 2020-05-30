@@ -12,8 +12,14 @@ import com.itsMicah.app.services.TagService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 import java.util.List;
 import java.util.Optional;
@@ -74,6 +80,17 @@ public class TagController {
         }
     }
 
+    @DeleteMapping("/file/{fileId}")
+    public void dissociateFileTag(@PathVariable Long fileId, @Valid @RequestBody List<String> tags) {
+        Optional<File> file = this.fileService.getFile(fileId);
+        if (! file.isPresent()) {
+            throw new FileNotFoundException(fileId);
+        }
+        for (String tagName : tags) {
+            tagService.dissociateFileTag(fileId, tagName.toLowerCase().trim());
+        }
+    }
+
     @GetMapping("/{tagId}")
     public Tag getTag(@PathVariable Long tagId) {
         logger.info("Get Tag (" + tagId + ")");
@@ -92,4 +109,11 @@ public class TagController {
         tagService.saveTag(tag);
     }
 
+    @GetMapping(params = { "page", "size" })
+    public Page<Tag> getAllTags(@RequestParam(name = "page", defaultValue = "0", required = false) int page,
+                                  @RequestParam(name = "size", defaultValue = "10", required = false) int size, UriComponentsBuilder uriBuilder,
+                                  HttpServletResponse response) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt")));
+        return tagService.listAllByPage(pageable);
+    }
 }
