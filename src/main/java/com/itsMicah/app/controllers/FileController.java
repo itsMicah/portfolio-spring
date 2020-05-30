@@ -1,7 +1,10 @@
 package com.itsMicah.app.controllers;
 
 import com.itsMicah.app.domain.File;
+import com.itsMicah.app.domain.Post;
+import com.itsMicah.app.dto.EditFile;
 import com.itsMicah.app.exceptions.FileNotFoundException;
+import com.itsMicah.app.exceptions.PostNotFoundException;
 import com.itsMicah.app.services.FileService;
 import com.itsMicah.app.services.TagService;
 import org.slf4j.Logger;
@@ -67,6 +70,23 @@ public class FileController {
         }
 
         return file.get();
+    }
+
+    @PutMapping(value = "/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void editFile(@PathVariable Long id, @Valid @RequestBody EditFile file) {
+        Optional<File> storedFile = fileService.getFile(id);
+        if (! storedFile.isPresent()) {
+            throw new FileNotFoundException(id);
+        }
+
+        File updatedFile = storedFile.get();
+        updatedFile.setName(file.getName());
+        updatedFile.setDescription(file.getDescription());
+
+        fileService.saveFile(updatedFile);
+
+        tagService.updateFileTags(file.getLabelTags(), id);
     }
 
 }
