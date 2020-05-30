@@ -9,8 +9,10 @@ import com.itsMicah.app.repositories.TagRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 import java.util.Optional;
 
@@ -34,7 +36,14 @@ public class TagService {
     }
 
     public Tag saveTag(Tag tag) {
-        return tagRepository.save(tag);
+        try {
+            return tagRepository.save(tag);
+        } catch(DataIntegrityViolationException e) {
+            logger.error(
+                    String.format("Error saving tag %s", tag.getName()), e
+            );
+            return null;
+        }
     }
 
     public Optional<Tag> getTag(Long id) {
@@ -109,7 +118,7 @@ public class TagService {
     }
 
     public void associateFileTag(Long fileId, String tagName) {
-        Tag tag  = getOrCreateTag(tagName);
+        Tag tag = getOrCreateTag(tagName);
 
         logger.info("Associate Tag (" + tagName + ") to file (" + fileId + ")");
 
@@ -117,8 +126,14 @@ public class TagService {
     }
 
     public void saveFileTag(Long fileId, Long tagId) {
-        FileTag fileTag = new FileTag(fileId, tagId);
-        fileTagRepository.save(fileTag);
+        try {
+            FileTag fileTag = new FileTag(fileId, tagId);
+            fileTagRepository.save(fileTag);
+        } catch(DataIntegrityViolationException e) {
+            logger.error(
+                String.format("Tag %s is already associated to file %s", tagId, fileId), e
+            );
+        }
     }
 
 }
