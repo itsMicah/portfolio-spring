@@ -1,9 +1,12 @@
 package com.itsMicah.app.controllers;
 
+import com.itsMicah.app.domain.File;
+import com.itsMicah.app.exceptions.FileNotFoundException;
 import com.itsMicah.app.exceptions.PostNotFoundException;
 import com.itsMicah.app.domain.Post;
 import com.itsMicah.app.domain.Tag;
 import com.itsMicah.app.exceptions.TagNotFoundException;
+import com.itsMicah.app.services.FileService;
 import com.itsMicah.app.services.PostService;
 import com.itsMicah.app.services.TagService;
 import org.slf4j.Logger;
@@ -21,13 +24,15 @@ public class TagController {
 
     Logger logger = LoggerFactory.getLogger(TagController.class);
 
+    public FileService fileService;
     public TagService tagService;
     public PostService postService;
 
     public TagController() { }
 
     @Autowired
-    public TagController(TagService tagService, PostService postService) {
+    public TagController(TagService tagService, PostService postService, FileService fileService) {
+        this.fileService = fileService;
         this.tagService = tagService;
         this.postService = postService;
     }
@@ -41,7 +46,7 @@ public class TagController {
         }
 
         for (String tagName : tags) {
-            tagService.associatePostTag(postId, tagName);
+            tagService.associatePostTag(postId, tagName.toLowerCase().trim());
         }
     }
 
@@ -52,7 +57,20 @@ public class TagController {
             throw new PostNotFoundException(postId);
         }
         for (String tagName : tags) {
-            tagService.dissociatePostTag(postId, tagName);
+            tagService.dissociatePostTag(postId, tagName.toLowerCase().trim());
+        }
+    }
+
+    @PostMapping("/file/{fileId}")
+    public void associateFileTag(@PathVariable Long fileId, @Valid @RequestBody List<String> tags) {
+        logger.info("Associating tags to file");
+        Optional<File> file = this.fileService.getFile(fileId);
+        if (! file.isPresent()) {
+            throw new FileNotFoundException(fileId);
+        }
+
+        for (String tagName : tags) {
+            tagService.associateFileTag(fileId, tagName.toLowerCase().trim());
         }
     }
 
