@@ -113,7 +113,7 @@ public class TagController {
     public Page<Tag> getAllTags(@RequestParam(name = "page", defaultValue = "0", required = false) int page,
                                   @RequestParam(name = "size", defaultValue = "10", required = false) int size, UriComponentsBuilder uriBuilder,
                                   HttpServletResponse response) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt")));
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.asc("name")));
         return tagService.listAllByPage(pageable);
     }
 }
