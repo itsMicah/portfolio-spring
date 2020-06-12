@@ -32,7 +32,8 @@ public class WebSecurity extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity http) throws Exception {
         http.cors().and().csrf().disable().authorizeRequests()
                 .antMatchers(HttpMethod.POST, SIGN_UP_URL, "/login").permitAll()
-                .antMatchers(HttpMethod.GET, "/post", "/post/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/post**", "/post/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/tag**", "/tag/**").permitAll()
                 .anyRequest().authenticated()
                 .and()
                 .addFilter(new JWTAuthenticationFilter(authenticationManager()))
