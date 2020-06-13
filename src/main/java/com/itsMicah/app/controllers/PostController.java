@@ -79,11 +79,10 @@ public class PostController {
     }
 
     @RequestMapping(value = "/{id}", method = RequestMethod.DELETE, produces = {"application/json"})
-    @ResponseStatus(HttpStatus.OK)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @ResponseBody
-    public boolean deletePost(@PathVariable Long id) {
+    public void deletePost(@PathVariable Long id) {
         postService.deletePost(id);
-        return true;
     }
 
     @GetMapping(params = { "page", "size" })
