@@ -1,6 +1,7 @@
 package com.itsMicah.app.services
 
 import com.itsMicah.app.domain.Slideshow
+import com.itsMicah.app.exceptions.SlideshowNotFoundException
 import com.itsMicah.app.repositories.SlideshowRepository
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
@@ -36,14 +37,23 @@ public class SlideshowServiceSpec extends Specification {
         Slideshow expected = new Slideshow()
         expected.id = 100
         expected.name = "Test Slideshow"
-        Optional<Slideshow> expectedOptional = Optional.of(expected)
 
         when:
-        Optional<Slideshow> actual = slideshowService.getSlideshow(expected.id)
+        Slideshow actual = slideshowService.getSlideshow(expected.id)
 
         then:
-        1 * slideshowService.slideshowRepository.findById(_) >> expectedOptional
-        actual.get() == expected
+        1 * slideshowService.slideshowRepository.findById(_) >> Optional.of(expected)
+        actual == expected
+    }
+
+    void "get nonexistent slideshow"() {
+        when:
+        Slideshow actual = slideshowService.getSlideshow(1000)
+
+        then:
+        1 * slideshowService.slideshowRepository.findById(_) >> Optional.empty()
+        thrown SlideshowNotFoundException
+        ! actual
     }
 
     void "delete a slideshow"() {
