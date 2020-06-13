@@ -15,8 +15,9 @@ public class SlideshowService {
 
     SlideshowRepository slideshowRepository;
 
-    @Autowired
-    public SlideshowService() { }
+    public SlideshowService(SlideshowRepository slideshowRepository) {
+        this.slideshowRepository = slideshowRepository;
+    }
 
     public Slideshow saveSlideshow(Slideshow slideshow) {
         return slideshowRepository.save(slideshow);
