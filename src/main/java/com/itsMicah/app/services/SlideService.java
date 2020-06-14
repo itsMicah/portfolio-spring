@@ -5,6 +5,7 @@ import com.itsMicah.app.exceptions.SlideNotFoundException;
 import com.itsMicah.app.repositories.SlideRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Optional;
 
 @Service
@@ -32,6 +33,17 @@ public class SlideService {
         slideRepository.deleteById(id);
     }
 
+//    public void associateSlides(List<String> labelTags, Long fileId) {
+////        fileTagRepository.deleteFileTagsByFileId(fileId);
+//        if (labelTags != null) {
+//            for (String tagName : labelTags) {
+//                associateFileTag(fileId, tagName);
+//            }
+//        }
+//    }
 
+    public Iterable<Slide> getSlidesById(Iterable<Long> slideIds) {
+        return slideRepository.findAllById(slideIds);
+    }
 
 }
