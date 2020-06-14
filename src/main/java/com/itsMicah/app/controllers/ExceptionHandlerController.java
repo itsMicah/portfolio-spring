@@ -1,10 +1,7 @@
 package com.itsMicah.app.controllers;
 
-import com.itsMicah.app.exceptions.FileNotFoundException;
-import com.itsMicah.app.exceptions.PostNotFoundException;
+import com.itsMicah.app.exceptions.*;
 import com.itsMicah.app.domain.ErrorResponse;
-import com.itsMicah.app.exceptions.SlideshowNotFoundException;
-import com.itsMicah.app.exceptions.TagNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -40,6 +37,13 @@ public class ExceptionHandlerController extends ResponseEntityExceptionHandler {
     @ResponseStatus(value = HttpStatus.NOT_FOUND)
     @ResponseBody
     public ErrorResponse handleSlideshowNotFoundException(SlideshowNotFoundException exception) {
+        return new ErrorResponse(404, exception.getMessage());
+    }
+
+    @ExceptionHandler(SlideNotFoundException.class)
+    @ResponseStatus(value = HttpStatus.NOT_FOUND)
+    @ResponseBody
+    public ErrorResponse handleSlideshowNotFoundException(SlideNotFoundException exception) {
         return new ErrorResponse(404, exception.getMessage());
     }
 }
