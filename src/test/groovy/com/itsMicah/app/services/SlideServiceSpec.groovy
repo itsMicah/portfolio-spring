@@ -8,39 +8,39 @@ import spock.lang.Specification
 class SlideServiceSpec extends Specification {
 
     SlideService slideService
-    Slide slide
+
+    Slide slideA = new Slide()
 
     def setup() {
         slideService = new SlideService()
 
-        slide = new Slide()
-        slide.location = 'test location'
-        slide.id = 100
+        slideA.id = 100
+        slideA.location = "location 1"
 
         slideService.slideRepository = Mock(SlideRepository)
     }
 
     void "save a slide"() {
         when:
-        Slide actual = slideService.saveSlide(slide)
+        Slide actual = slideService.saveSlide(slideA)
 
         then:
-        1 * slideService.slideRepository.save(_) >> slide
-        actual == slide
+        1 * slideService.slideRepository.save(_) >> slideA
+        actual == slideA
     }
 
     void "get slide by id"() {
         when:
-        Slide actual = slideService.getSlide(slide.id)
+        Slide actual = slideService.getSlide(slideA.id)
 
         then:
-        1 * slideService.slideRepository.findById(_) >> Optional.of(slide)
-        actual == slide
+        1 * slideService.slideRepository.findById(_) >> Optional.of(slideA)
+        actual == slideA
     }
 
     void "get nonexistent slide by id"() {
         when:
-        Slide actual = slideService.getSlide(slide.id)
+        Slide actual = slideService.getSlide(slideA.id)
 
         then:
         1 * slideService.slideRepository.findById(_) >> Optional.empty()
@@ -50,12 +50,10 @@ class SlideServiceSpec extends Specification {
 
     void "delete slide by id"() {
         when:
-        slideService.deleteSlide(slide.id)
+        slideService.deleteSlide(slideA.id)
 
         then:
         1 * slideService.slideRepository.deleteById(_)
     }
-
-
 
 }
