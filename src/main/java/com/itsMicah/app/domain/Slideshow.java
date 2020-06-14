@@ -19,6 +19,9 @@ public class Slideshow {
     @Column()
     private String name;
 
+    @Transient
+    private Iterable<Long> slideIds;
+
     @ManyToMany(fetch = FetchType.LAZY,
             cascade = {
                     CascadeType.PERSIST,
@@ -51,5 +54,13 @@ public class Slideshow {
 
     public void setSlides(Set<Slide> slides) {
         this.slides = slides;
+    }
+
+    public Iterable<Long> getSlideIds() {
+        return slideIds;
+    }
+
+    public void setSlideIds(Iterable<Long> slideIds) {
+        this.slideIds = slideIds;
     }
 }

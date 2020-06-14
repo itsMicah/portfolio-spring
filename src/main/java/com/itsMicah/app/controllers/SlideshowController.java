@@ -1,6 +1,8 @@
 package com.itsMicah.app.controllers;
 
+import com.itsMicah.app.domain.Slide;
 import com.itsMicah.app.domain.Slideshow;
+import com.itsMicah.app.services.SlideService;
 import com.itsMicah.app.services.SlideshowService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,6 +17,10 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/slideshow")
@@ -22,9 +28,13 @@ public class SlideshowController {
 
     Logger logger = LoggerFactory.getLogger(SlideshowController.class);
 
+    public SlideService slideService;
     public SlideshowService slideshowService;
 
-    public SlideshowController(SlideshowService slideshowService) {
+    public SlideshowController() { }
+
+    public SlideshowController(SlideService slideService, SlideshowService slideshowService) {
+        this.slideService = slideService;
         this.slideshowService = slideshowService;
     }
 
@@ -51,9 +61,16 @@ public class SlideshowController {
     public void editSlideshow(@PathVariable Long id, @Valid @RequestBody Slideshow slideshow) {
         logger.debug("Editing slideshow", id);
 
-        Slideshow storedSlideshow = slideshowService.getSlideshow(id);
+//        slideshowService.editSlideshow(id, slideshow);
 
+        Slideshow storedSlideshow = slideshowService.getSlideshow(id);
         storedSlideshow.setName(slideshow.getName());
+
+        Iterable<Long> iterableIds = slideshow.getSlideIds();
+        Iterable<Slide>  iterableSlides = slideService.getSlidesById(iterableIds);
+        HashSet<Slide> slides = new HashSet<Slide>();
+        iterableSlides.forEach(slides::add);
+        storedSlideshow.setSlides(slides);
 
         slideshowService.saveSlideshow(storedSlideshow);
     }
