@@ -2,6 +2,7 @@ package com.itsMicah.app.controllers
 
 import com.itsMicah.app.domain.Slideshow
 import com.itsMicah.app.exceptions.SlideshowNotFoundException
+import com.itsMicah.app.services.SlideService
 import com.itsMicah.app.services.SlideshowService
 import spock.lang.Specification
 
@@ -17,6 +18,7 @@ class SlideshowControllerSpec extends Specification {
         slideshow.name = "test slideshow"
 
         slideshowController = new SlideshowController()
+        slideshowController.slideService = Mock(SlideService)
         slideshowController.slideshowService = Mock(SlideshowService)
     }
 
