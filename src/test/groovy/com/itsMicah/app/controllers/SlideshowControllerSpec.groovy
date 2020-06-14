@@ -1,5 +1,6 @@
 package com.itsMicah.app.controllers
 
+import com.itsMicah.app.domain.Slide
 import com.itsMicah.app.domain.Slideshow
 import com.itsMicah.app.exceptions.SlideshowNotFoundException
 import com.itsMicah.app.services.SlideService
@@ -12,12 +13,25 @@ class SlideshowControllerSpec extends Specification {
 
     Slideshow slideshow
 
+    Slide slideA = new Slide()
+    Slide slideB = new Slide()
+    Slide slideC = new Slide()
+    Slide slideD = new Slide()
+    Slide slideE = new Slide()
+
     def setup() {
         slideshow = new Slideshow()
         slideshow.id = 100
         slideshow.name = "test slideshow"
 
+        slideA.location = "location 1"
+        slideB.location = "location 2"
+        slideC.location = "location 3"
+        slideD.location = "location 4"
+        slideE.location = "location 5"
+
         slideshowController = new SlideshowController()
+
         slideshowController.slideService = Mock(SlideService)
         slideshowController.slideshowService = Mock(SlideshowService)
     }
@@ -36,13 +50,22 @@ class SlideshowControllerSpec extends Specification {
         Slideshow updatedSlideshow = new Slideshow()
         Long id = 101
         updatedSlideshow.id = id
-        slideshow.name = "updated slideshow"
+        updatedSlideshow.name = "updated slideshow"
+        updatedSlideshow.slideIds = [1,2,3,4]
+        def slides = [
+                slideA,
+                slideB,
+                slideC,
+                slideD,
+                slideE,
+        ]
 
         when:
         slideshowController.editSlideshow(id, updatedSlideshow)
 
         then:
         1 * slideshowController.slideshowService.getSlideshow(_) >> slideshow
+        1 * slideshowController.slideService.getSlidesById(_) >> slides
         1 * slideshowController.slideshowService.saveSlideshow(_)
     }
 
