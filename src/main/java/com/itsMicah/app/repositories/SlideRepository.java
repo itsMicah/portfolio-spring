@@ -18,7 +18,12 @@ public interface SlideRepository  extends PagingAndSortingRepository<Slide, Long
 
     void deleteById(Long id);
 
-//    @Query("SELECT DISTINCT Slide FROM Slide JOIN SlideshowSlide ON SlideshowSlide.slideshowId = :slideshowId")
+    boolean existsById(Long id);
+
+    @Override
+    Iterable<Slide> findAllById(Iterable<Long> iterable);
+
+    //    @Query("SELECT DISTINCT Slide FROM Slide JOIN SlideshowSlide ON SlideshowSlide.slideshowId = :slideshowId")
 //    Page<Slide> getSlidesBySlideshow(Pageable pageable, Long slideshowId);
 
 }
