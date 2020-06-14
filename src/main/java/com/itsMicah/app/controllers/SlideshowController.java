@@ -31,8 +31,11 @@ public class SlideshowController {
     public SlideService slideService;
     public SlideshowService slideshowService;
 
-    public SlideshowController() { }
+    public SlideshowController() {
 
+    }
+
+    @Autowired
     public SlideshowController(SlideService slideService, SlideshowService slideshowService) {
         this.slideService = slideService;
         this.slideshowService = slideshowService;
@@ -60,8 +63,6 @@ public class SlideshowController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void editSlideshow(@PathVariable Long id, @Valid @RequestBody Slideshow slideshow) {
         logger.debug("Editing slideshow", id);
-
-//        slideshowService.editSlideshow(id, slideshow);
 
         Slideshow storedSlideshow = slideshowService.getSlideshow(id);
         storedSlideshow.setName(slideshow.getName());
