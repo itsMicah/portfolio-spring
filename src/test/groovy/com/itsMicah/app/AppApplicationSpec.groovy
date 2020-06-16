@@ -5,9 +5,11 @@ import com.itsMicah.app.controllers.PostController
 import com.itsMicah.app.controllers.TagController
 import com.itsMicah.app.controllers.UserController;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.SpringBootTest
+import spock.lang.Ignore;
 import spock.lang.Specification;
 
+@Ignore
 @SpringBootTest
 class AppApplicationSpec extends Specification {
 

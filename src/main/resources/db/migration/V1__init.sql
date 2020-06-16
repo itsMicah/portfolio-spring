@@ -81,3 +81,37 @@ CREATE TABLE file_tags (
     created_at timestamp DEFAULT CURRENT_TIMESTAMP,
     modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
+
+CREATE TABLE slideshow (
+    id int NOT NULL AUTO_INCREMENT,
+
+    name VARCHAR(50),
+
+    PRIMARY KEY (id),
+    UNIQUE (name),
+
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE slide (
+    id int NOT NULL AUTO_INCREMENT,
+    location VARCHAR(250),
+
+    PRIMARY KEY (id),
+
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE slideshow_slide (
+    id int NOT NULL AUTO_INCREMENT,
+    slide_id int NOT NULL,
+    slideshow_id int NOT NULL,
+
+    PRIMARY KEY (id),
+    UNIQUE (slide_id, slideshow_id),
+
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
