@@ -1,5 +1,6 @@
 package com.itsMicah.app.services;
 
+import com.itsMicah.app.domain.Slide;
 import com.itsMicah.app.domain.Slideshow;
 import com.itsMicah.app.exceptions.SlideshowNotFoundException;
 import com.itsMicah.app.repositories.SlideRepository;
@@ -11,6 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.util.HashSet;
 import java.util.Optional;
 
 @Service
@@ -51,5 +54,13 @@ public class SlideshowService {
 
     public Page<Slideshow> listAllByPage(Pageable page) {
         return slideshowRepository.findAll(page);
+    }
+
+    public HashSet<Slide> setSlides(Slideshow slideshow) {
+        Iterable<Long> iterableIds = slideshow.getSlideIds();
+        Iterable<Slide> iterableSlides = slideService.getSlidesById(iterableIds);
+        HashSet<Slide> slides = new HashSet<Slide>();
+        iterableSlides.forEach(slides::add);
+        return slides;
     }
 }

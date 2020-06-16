@@ -46,6 +46,9 @@ public class SlideshowController {
     public Long createSlideshow(@Valid @RequestBody Slideshow slideshow) {
         logger.debug("Creating slideshow", slideshow);
 
+        HashSet<Slide> slides = slideshowService.setSlides(slideshow);
+        slideshow.setSlides(slides);
+
         slideshow = slideshowService.saveSlideshow(slideshow);
         return slideshow.getId();
     }
@@ -67,10 +70,7 @@ public class SlideshowController {
         Slideshow storedSlideshow = slideshowService.getSlideshow(id);
         storedSlideshow.setName(slideshow.getName());
 
-        Iterable<Long> iterableIds = slideshow.getSlideIds();
-        Iterable<Slide> iterableSlides = slideService.getSlidesById(iterableIds);
-        HashSet<Slide> slides = new HashSet<Slide>();
-        iterableSlides.forEach(slides::add);
+        HashSet<Slide> slides = slideshowService.setSlides(slideshow);
         storedSlideshow.setSlides(slides);
 
         slideshowService.saveSlideshow(storedSlideshow);
