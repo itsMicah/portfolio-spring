@@ -47,6 +47,7 @@ public class SlideshowController {
         logger.debug("Creating slideshow", slideshow);
 
         HashSet<Slide> slides = slideshowService.setSlides(slideshow);
+        slides.addAll(slideshow.getSlides());
         slideshow.setSlides(slides);
 
         slideshow = slideshowService.saveSlideshow(slideshow);

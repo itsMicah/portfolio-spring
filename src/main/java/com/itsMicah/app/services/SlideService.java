@@ -1,8 +1,13 @@
 package com.itsMicah.app.services;
 
+import com.google.common.collect.Iterables;
+import com.itsMicah.app.controllers.FileController;
 import com.itsMicah.app.domain.Slide;
 import com.itsMicah.app.exceptions.SlideNotFoundException;
 import com.itsMicah.app.repositories.SlideRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.InvalidDataAccessApiUsageException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -10,6 +15,8 @@ import java.util.Optional;
 
 @Service
 public class SlideService {
+
+    Logger logger = LoggerFactory.getLogger(SlideService.class);
 
     SlideRepository slideRepository;
 
@@ -43,7 +50,11 @@ public class SlideService {
 //    }
 
     public Iterable<Slide> getSlidesById(Iterable<Long> slideIds) {
-        return slideRepository.findAllById(slideIds);
+        try {
+            return slideRepository.findAllById(slideIds);
+        } catch(InvalidDataAccessApiUsageException e) {
+            logger.error("Illegal Argument exception occurred while getting slides by id", e);
+        }
+        return null;
     }
-
 }

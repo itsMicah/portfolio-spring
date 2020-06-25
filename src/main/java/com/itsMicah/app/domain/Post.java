@@ -31,7 +31,7 @@ public class Post extends Auditable<String> {
     private String video;
 
     @Column()
-    private String preview;
+    private String youtubeVideoId;
 
     @Transient
     private List<String> labelTags;
@@ -102,12 +102,12 @@ public class Post extends Auditable<String> {
         this.video = video;
     }
 
-    public String getPreview() {
-        return preview;
+    public String getYoutubeVideoId() {
+        return youtubeVideoId;
     }
 
-    public void setPreview(String preview) {
-        this.preview = preview;
+    public void setYoutubeVideoId(String youtubeVideoId) {
+        this.youtubeVideoId = youtubeVideoId;
     }
 
 }

@@ -60,7 +60,9 @@ public class SlideshowService {
         Iterable<Long> iterableIds = slideshow.getSlideIds();
         Iterable<Slide> iterableSlides = slideService.getSlidesById(iterableIds);
         HashSet<Slide> slides = new HashSet<Slide>();
-        iterableSlides.forEach(slides::add);
+        if (iterableSlides != null) {
+            iterableSlides.forEach(slides::add);
+        }
         return slides;
     }
 }
