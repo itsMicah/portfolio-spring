@@ -11,6 +11,8 @@ public interface SlideshowRepository  extends PagingAndSortingRepository<Slidesh
 
     Optional<Slideshow> findById(Long id);
 
+    Optional<Slideshow> findByName(String name);
+
     Page<Slideshow> findAll(Pageable pageable);
 
     void deleteById(Long id);

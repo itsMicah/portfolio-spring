@@ -135,4 +135,13 @@ public class SlideshowServiceSpec extends Specification {
         1 * slideshowService.slideshowRepository.findAll(_)
     }
 
+    void "get a slideshow by name"() {
+        when:
+        def actual = slideshowService.getSlideshowByName(slideshow.name)
+
+        then:
+        1 * slideshowService.slideshowRepository.findByName(_) >> Optional.of(slideshow)
+        actual == slideshow
+    }
+
 }

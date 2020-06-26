@@ -36,6 +36,7 @@ public class WebSecurity extends WebSecurityConfigurerAdapter {
                 .antMatchers(HttpMethod.GET, "/tag**", "/tag/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/slideshow**", "/slideshow/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/slide**", "/slide/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/slide/name/**", "/slide/**").permitAll()
                 .anyRequest().authenticated()
                 .and()
                 .addFilter(new JWTAuthenticationFilter(authenticationManager()))

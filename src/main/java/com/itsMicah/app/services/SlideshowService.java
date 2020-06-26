@@ -48,6 +48,14 @@ public class SlideshowService {
         return slideshow.get();
     }
 
+    public Slideshow getSlideshowByName(String name) {
+        Optional<Slideshow> slideshow = slideshowRepository.findByName(name);
+        if (! slideshow.isPresent()) {
+            throw new SlideshowNotFoundException(name);
+        }
+        return slideshow.get();
+    }
+
     public void deleteSlideshow(Long id) {
         slideshowRepository.deleteById(id);
     }
@@ -56,13 +64,15 @@ public class SlideshowService {
         return slideshowRepository.findAll(page);
     }
 
-    public HashSet<Slide> setSlides(Slideshow slideshow) {
+    public Slideshow setSlides(Slideshow slideshow) {
         Iterable<Long> iterableIds = slideshow.getSlideIds();
         Iterable<Slide> iterableSlides = slideService.getSlidesById(iterableIds);
         HashSet<Slide> slides = new HashSet<Slide>();
         if (iterableSlides != null) {
             iterableSlides.forEach(slides::add);
         }
-        return slides;
+        slides.addAll(slideshow.getSlides());
+        slideshow.setSlides(slides);
+        return slideshow;
     }
 }

@@ -59,13 +59,21 @@ class SlideshowControllerSpec extends Specification {
                 slideD,
                 slideE,
         ]
+        updatedSlideshow.slides = slides
 
         when:
-        slideshowController.editSlideshow(id, updatedSlideshow)
+        slideshowController.editSlideshow(id, updatedSlideshow)ss
 
         then:
         1 * slideshowController.slideshowService.getSlideshow(_) >> slideshow
-        1 * slideshowController.slideService.getSlidesById(_) >> slides
+        1 * slideshowController.slideshowService.setSlides(_) >> { Slideshow _slideshow ->
+            slideshow.setSlideIds(updatedSlideshow.getSlideIds())
+            slideshow.setSlides(updatedSlideshow.getSlides())
+            _slideshow.slides == slideshow.slides
+            _slideshow.slideIds == slideshow.slideIds
+            _slideshow.name == updatedSlideshow.name
+            return _slideshow
+        }
         1 * slideshowController.slideshowService.saveSlideshow(_)
     }
 
@@ -78,5 +86,14 @@ class SlideshowControllerSpec extends Specification {
 
         then:
         1 * slideshowController.slideshowService.deleteSlideshow(id)
+    }
+
+    void "get slideshow by name"() {
+        when:
+        def actual = slideshowController.getSlideshowByName(slideshow.name)
+
+        then:
+        1 * slideshowController.slideshowService.getSlideshowByName(_) >> slideshow
+        actual == slideshow
     }
 }

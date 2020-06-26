@@ -46,11 +46,9 @@ public class SlideshowController {
     public Long createSlideshow(@Valid @RequestBody Slideshow slideshow) {
         logger.debug("Creating slideshow", slideshow);
 
-        HashSet<Slide> slides = slideshowService.setSlides(slideshow);
-        slides.addAll(slideshow.getSlides());
-        slideshow.setSlides(slides);
-
+        slideshow = slideshowService.setSlides(slideshow);
         slideshow = slideshowService.saveSlideshow(slideshow);
+
         return slideshow.getId();
     }
 
@@ -70,9 +68,9 @@ public class SlideshowController {
 
         Slideshow storedSlideshow = slideshowService.getSlideshow(id);
         storedSlideshow.setName(slideshow.getName());
-
-        HashSet<Slide> slides = slideshowService.setSlides(slideshow);
-        storedSlideshow.setSlides(slides);
+        storedSlideshow.setSlideIds(slideshow.getSlideIds());
+        storedSlideshow.setSlides(slideshow.getSlides());
+        storedSlideshow = slideshowService.setSlides(storedSlideshow);
 
         slideshowService.saveSlideshow(storedSlideshow);
     }
@@ -91,5 +89,14 @@ public class SlideshowController {
                                   HttpServletResponse response) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt")));
         return slideshowService.listAllByPage(pageable);
+    }
+
+    @RequestMapping(value = "/name/{name}", method = RequestMethod.GET, produces = {"application/json"})
+    @ResponseStatus(HttpStatus.OK)
+    @ResponseBody
+    public Slideshow getSlideshowByName(@PathVariable String name) {
+        logger.debug("Get slideshow by name", name);
+
+        return slideshowService.getSlideshowByName(name);
     }
 }

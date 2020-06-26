@@ -52,6 +52,7 @@ class TagControllerSpec extends Specification {
         tagController.associatePostTag(id, tags)
 
         then:
+        1 * tagController.postService.getPost(_) >> { throw new PostNotFoundException(id) }
         thrown PostNotFoundException
         0 * tagController.tagService.associatePostTag(*_)
     }
@@ -70,7 +71,7 @@ class TagControllerSpec extends Specification {
         tagController.dissociatePostTag(id, tags)
 
         then:
-        1 * tagController.postService.getPost(_)
+        1 * tagController.postService.getPost(_) >> { throw new PostNotFoundException(id) }
         thrown PostNotFoundException
         0 * tagController.tagService.dissociatePostTag(*_)
     }
