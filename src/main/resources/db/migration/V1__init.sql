@@ -19,8 +19,9 @@ CREATE TABLE post (
     title VARCHAR(50) NOT NULL,
     body VARCHAR(1000) NOT NULL,
     subtitle VARCHAR(250),
-    video VARCHAR(255),
-    youtube_video_id VARCHAR(255),
+    youtube_video_id VARCHAR(100),
+    preview VARCHAR(255),
+    featured bit,
     PRIMARY KEY (id),
 
     created_by VARCHAR(50),

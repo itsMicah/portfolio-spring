@@ -28,10 +28,13 @@ public class Post extends Auditable<String> {
     private String subtitle;
 
     @Column()
-    private String video;
+    private String youtubeVideoId;
 
     @Column()
-    private String youtubeVideoId;
+    private String preview;
+
+    @Column()
+    private Boolean featured;
 
     @Transient
     private List<String> labelTags;
@@ -94,14 +97,6 @@ public class Post extends Auditable<String> {
 
     public void setSubtitle(String subtitle) { this.subtitle = subtitle; }
 
-    public String getVideo() {
-        return video;
-    }
-
-    public void setVideo(String video) {
-        this.video = video;
-    }
-
     public String getYoutubeVideoId() {
         return youtubeVideoId;
     }
@@ -110,4 +105,19 @@ public class Post extends Auditable<String> {
         this.youtubeVideoId = youtubeVideoId;
     }
 
+    public String getPreview() {
+        return preview;
+    }
+
+    public void setPreview(String preview) {
+        this.preview = preview;
+    }
+
+    public Boolean getFeatured() {
+        return featured;
+    }
+
+    public void setFeatured(Boolean featured) {
+        this.featured = featured;
+    }
 }

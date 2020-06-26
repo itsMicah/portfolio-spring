@@ -59,8 +59,9 @@ public class PostController {
         updatedPost.setTitle(post.getTitle());
         updatedPost.setSubtitle(post.getSubtitle());
         updatedPost.setBody(post.getBody());
-        updatedPost.setVideo(post.getVideo());
         updatedPost.setYoutubeVideoId(post.getYoutubeVideoId());
+        updatedPost.setPreview(post.getPreview());
+        updatedPost.setFeatured(post.getFeatured());
 
         postService.savePost(updatedPost);
 
