@@ -1,10 +1,8 @@
 package com.itsMicah.app.controllers;
 
 import com.itsMicah.app.domain.File;
-import com.itsMicah.app.domain.Post;
 import com.itsMicah.app.dto.EditFile;
 import com.itsMicah.app.exceptions.FileNotFoundException;
-import com.itsMicah.app.exceptions.PostNotFoundException;
 import com.itsMicah.app.services.FileService;
 import com.itsMicah.app.services.TagService;
 import org.slf4j.Logger;
@@ -21,18 +19,15 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
-import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Stream;
 
 @RestController
 @RequestMapping("/file")
 public class FileController {
 
     Logger logger = LoggerFactory.getLogger(FileController.class);
-
     public FileService fileService;
     public TagService tagService;
 
@@ -47,16 +42,16 @@ public class FileController {
     @PostMapping()
     public Long createFile(
             @RequestParam("fileData") MultipartFile fileData,
+            @RequestParam(value = "title", required = false) String title,
             @RequestParam(value = "description", required = false) String description,
             @RequestParam(value = "tagStringList", required = false) String tagStringList) {
         logger.info("Creating a new file");
 
         List<String> labelTags = Arrays.asList(tagStringList.toLowerCase().trim().split(","));
 
-        File file = fileService.generateNewFile(fileData, description);
+        File file = fileService.generateNewFile(fileData, description, title);
 
-        Path path = fileService.storeFile(fileData);
-        file.setLocation(path.toString());
+        fileService.storeFile(file, fileData);
 
         file = fileService.saveFile(file);
         Long fileId = file.getId();
@@ -112,6 +107,14 @@ public class FileController {
     ) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt")));
         return fileService.searchAllByPage(pageable, tags);
+    }
+
+    @GetMapping(params = { "page", "size" })
+    public Page<File> getAllFiles(@RequestParam(name = "page", defaultValue = "0", required = false) int page,
+                                  @RequestParam(name = "size", defaultValue = "10", required = false) int size, UriComponentsBuilder uriBuilder,
+                                  HttpServletResponse response) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt")));
+        return fileService.listAllByPage(pageable);
     }
 
 }

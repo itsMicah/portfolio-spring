@@ -46,4 +46,11 @@ public class ExceptionHandlerController extends ResponseEntityExceptionHandler {
     public ErrorResponse handleSlideshowNotFoundException(SlideNotFoundException exception) {
         return new ErrorResponse(404, exception.getMessage());
     }
+
+    @ExceptionHandler(InvalidFilePathException.class)
+    @ResponseStatus(value = HttpStatus.BAD_REQUEST)
+    @ResponseBody
+    public ErrorResponse handleInvalidFilePathException(InvalidFilePathException exception) {
+        return new ErrorResponse(400, exception.getMessage());
+    }
 }

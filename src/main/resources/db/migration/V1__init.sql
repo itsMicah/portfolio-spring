@@ -61,9 +61,10 @@ CREATE TABLE file (
     id int NOT NULL AUTO_INCREMENT,
 
     name VARCHAR(50),
+    title VARCHAR(50),
     type VARCHAR(50),
     description VARCHAR(250),
-    location VARCHAR(500),
+    path VARCHAR(500),
 
     PRIMARY KEY (id),
 

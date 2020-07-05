@@ -1,7 +1,5 @@
 package com.itsMicah.app.domain;
 
-import org.apache.commons.io.FilenameUtils;
-
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import java.util.Date;
@@ -14,6 +12,8 @@ import java.util.Set;
 public class File {
 
     public static final String tableName = "file";
+    private static final String baseUrl = "http://localhost:8080/public";
+    private static final String fileStorageLocation = System.getenv("PORTFOLIO_UPLOAD_FOLDER");
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,6 +23,9 @@ public class File {
     @Column()
     private String name;
 
+    @Column()
+    private String title;
+
     @NotNull(message = "Type is required")
     @Column()
     private String type;
@@ -30,9 +33,9 @@ public class File {
     @Column()
     private String description;
 
-    @NotNull(message = "Location is required")
+    @NotNull(message = "Path is required")
     @Column()
-    private String location;
+    private String path;
 
     @Transient
     private List<String> labelTags;
@@ -51,10 +54,13 @@ public class File {
 
     public File() { }
 
-    public File(String baseName, String type, String description) {
-        this.name = baseName;
+    public File(String baseName, String type, String description, String title) {
+        long timestamp = System.currentTimeMillis();
+        this.name = String.format("%s-%s", timestamp, baseName);
         this.type = type;
         this.description = description;
+        this.title = title;
+        this.path = String.format("%s/%s", baseUrl, getFileName());
     }
 
     public File(String name, String type) {
@@ -106,15 +112,27 @@ public class File {
         this.tags = tags;
     }
 
-    public String getLocation() {
-        return location;
+    public void setPath(String path) {
+        this.path = path;
     }
 
-    public void setLocation(String location) {
-        this.location = location;
+    public String getPublicPath() {
+        return this.path;
+    }
+
+    public String getServerPath() {
+        return String.format("%s/%s", fileStorageLocation, getFileName());
     }
 
     public String getFileName() {
         return name + "." + type;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 }

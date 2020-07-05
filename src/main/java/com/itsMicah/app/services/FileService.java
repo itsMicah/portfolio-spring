@@ -1,8 +1,8 @@
 package com.itsMicah.app.services;
 
 import com.itsMicah.app.domain.File;
-import com.itsMicah.app.domain.Post;
 import com.itsMicah.app.exceptions.FileNotFoundException;
+import com.itsMicah.app.exceptions.InvalidFilePathException;
 import com.itsMicah.app.repositories.FileRepository;
 import lombok.SneakyThrows;
 import org.apache.commons.io.FilenameUtils;
@@ -15,9 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.nio.file.*;
 import java.util.List;
 import java.util.Optional;
 
@@ -41,23 +39,19 @@ public class FileService {
         return fileRepository.findById(id);
     }
 
-    @SneakyThrows
-    public File generateNewFile(MultipartFile fileData, String description) {
-        String name = fileData.getOriginalFilename();
-        String type = FilenameUtils.getExtension(name);
-        String baseName = FilenameUtils.getBaseName(name);
-
-        return new File(baseName, type, description);
+    public File generateNewFile(MultipartFile fileData, String description, String title) {
+        String rawName = fileData.getOriginalFilename();
+        String type = FilenameUtils.getExtension(rawName);
+        String baseName = FilenameUtils.getBaseName(rawName);
+        return new File(baseName, type, description, title);
     }
 
-    public Path storeFile(MultipartFile fileData) {
-        String UPLOAD_FOLDER = System.getenv("PORTFOLIO_UPLOAD_FOLDER");
+    public Path storeFile(File file, MultipartFile fileData) {
         String fileName = fileData.getOriginalFilename();
-        Path path = Paths.get(UPLOAD_FOLDER + fileData.getOriginalFilename());
+        Path path = Paths.get(file.getServerPath());
 
         try {
             byte[] bytes = fileData.getBytes();
-            logger.info("HEY!!!!!");
             Files.write(path, bytes);
             return path;
         } catch(IOException e) {
@@ -76,7 +70,7 @@ public class FileService {
                 throw new FileNotFoundException(id);
             }
 
-            Path path = Paths.get(file.get().getLocation());
+            Path path = Paths.get(file.get().getServerPath());
             Files.delete(path);
 
             fileRepository.deleteById(id);
@@ -89,5 +83,9 @@ public class FileService {
 
     public Page<File> searchAllByPage(Pageable pageable, List<String> tags) {
         return fileRepository.searchFilesByTags(pageable, tags);
+    }
+
+    public Page<File> listAllByPage(Pageable pageable) {
+        return fileRepository.findAll(pageable);
     }
 }
