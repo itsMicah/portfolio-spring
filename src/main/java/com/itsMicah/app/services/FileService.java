@@ -48,7 +48,7 @@ public class FileService {
 
     public Path storeFile(File file, MultipartFile fileData) {
         String fileName = fileData.getOriginalFilename();
-        Path path = Paths.get(file.getServerPath());
+        Path path = Paths.get(file.generateServerPath());
 
         try {
             byte[] bytes = fileData.getBytes();
@@ -70,7 +70,7 @@ public class FileService {
                 throw new FileNotFoundException(id);
             }
 
-            Path path = Paths.get(file.get().getServerPath());
+            Path path = Paths.get(file.get().generateServerPath());
             Files.delete(path);
 
             fileRepository.deleteById(id);

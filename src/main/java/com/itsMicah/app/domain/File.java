@@ -34,7 +34,7 @@ public class File {
     private String description;
 
     @NotNull(message = "Path is required")
-    @Column()
+    @Column(name = "path")
     private String path;
 
     @Transient
@@ -61,11 +61,6 @@ public class File {
         this.description = description;
         this.title = title;
         this.path = String.format("%s/%s", baseUrl, getFileName());
-    }
-
-    public File(String name, String type) {
-        this.name = name;
-        this.type = type;
     }
 
     public Long getId() {
@@ -116,11 +111,11 @@ public class File {
         this.path = path;
     }
 
-    public String getPublicPath() {
+    public String getPath() {
         return this.path;
     }
 
-    public String getServerPath() {
+    public String generateServerPath() {
         return String.format("%s/%s", fileStorageLocation, getFileName());
     }
 
