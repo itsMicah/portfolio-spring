@@ -82,7 +82,7 @@ public class FileController {
         }
 
         File updatedFile = storedFile.get();
-        updatedFile.setName(file.getName());
+        updatedFile.setTitle(file.getTitle());
         updatedFile.setDescription(file.getDescription());
 
         fileService.saveFile(updatedFile);

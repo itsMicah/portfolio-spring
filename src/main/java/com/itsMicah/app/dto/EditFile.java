@@ -4,16 +4,16 @@ import java.util.List;
 
 public class EditFile {
 
-    String name;
+    String title;
     String description;
     List<String> labelTags;
 
-    public String getName() {
-        return name;
+    public String getTitle() {
+        return title;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public String getDescription() {
