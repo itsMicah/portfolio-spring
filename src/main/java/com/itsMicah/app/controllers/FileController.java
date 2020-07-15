@@ -43,8 +43,8 @@ public class FileController {
     public Long createFile(
             @RequestParam("fileData") MultipartFile fileData,
             @RequestParam(value = "title", required = false) String title,
-            @RequestParam(value = "description", required = false) String description,
-            @RequestParam(value = "tagStringList", required = false) String tagStringList) {
+            @RequestParam(value = "description", required = false, defaultValue = "") String description,
+            @RequestParam(value = "tagStringList", required = false, defaultValue = "") String tagStringList) {
         logger.info("Creating a new file");
 
         List<String> labelTags = Arrays.asList(tagStringList.toLowerCase().trim().split(","));
