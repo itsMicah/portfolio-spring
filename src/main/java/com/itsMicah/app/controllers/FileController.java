@@ -105,7 +105,7 @@ public class FileController {
             @RequestParam(name = "size", defaultValue = "10", required = false) int size, UriComponentsBuilder uriBuilder,
             HttpServletResponse response
     ) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt")));
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.asc("id")));
         return fileService.searchAllByPage(pageable, tags);
     }
 
@@ -113,7 +113,7 @@ public class FileController {
     public Page<File> getAllFiles(@RequestParam(name = "page", defaultValue = "0", required = false) int page,
                                   @RequestParam(name = "size", defaultValue = "10", required = false) int size, UriComponentsBuilder uriBuilder,
                                   HttpServletResponse response) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("createdAt")));
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.asc("id")));
         return fileService.listAllByPage(pageable);
     }
 
