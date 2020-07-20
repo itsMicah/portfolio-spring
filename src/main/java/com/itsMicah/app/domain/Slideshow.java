@@ -2,6 +2,7 @@ package com.itsMicah.app.domain;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -31,6 +32,8 @@ public class Slideshow {
             joinColumns = { @JoinColumn(name = "slide_id") },
             inverseJoinColumns = { @JoinColumn(name = "slideshow_id") })
     private Set<Slide> slides = new HashSet<>();
+
+    private Date createdAt;
 
     public Long getId() {
         return id;
