@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -27,7 +28,6 @@ public class Tag extends Auditable<String> {
     @Column(nullable = false)
     private String name;
 
-
     @ManyToMany(fetch = FetchType.LAZY,
             cascade = {
                     CascadeType.PERSIST,
@@ -45,6 +45,8 @@ public class Tag extends Auditable<String> {
             mappedBy = "tags")
     @JsonIgnore()
     private Set<File> files = new HashSet<>();
+
+    private Date createdAt;
 
     public Set<Post> getPosts() {
         return posts;
@@ -72,5 +74,13 @@ public class Tag extends Auditable<String> {
 
     public void setFiles(Set<File> files) {
         this.files = files;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
     }
 }
