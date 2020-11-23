@@ -1,6 +1,7 @@
 package com.itsMicah.app.controllers
 
 import com.itsMicah.app.domain.File
+import com.itsMicah.app.dto.EditFile
 import com.itsMicah.app.exceptions.FileNotFoundException
 import com.itsMicah.app.services.FileService
 import com.itsMicah.app.services.TagService
@@ -63,5 +64,34 @@ class FileControllerSpec extends Specification {
         1 * fileController.fileService.getFile(_) >> Optional.empty()
         thrown(FileNotFoundException)
         ! actualFile
+    }
+
+    void 'edit file by id'() {
+        given: 'i edit a file'
+        EditFile editedFile = new EditFile()
+        editedFile.title = 'new title'
+        editedFile.description = 'description has been edited'
+
+        when: 'edit a file by id'
+        fileController.editFile(file.id, editedFile)
+
+        then: 'i verify the file was edited'
+        1 * fileController.fileService.getFile(_) >> Optional.of(file)
+        1 * fileController.fileService.saveFile(_)
+        1 * fileController.tagService.updateFileTags(*_)
+    }
+
+    void 'edit nonexistent file'() {
+        given: 'i edit a file'
+        EditFile editedFile = new EditFile()
+        editedFile.title = 'new title'
+        editedFile.description = 'description has been edited'
+
+        when: 'edit a file by id'
+        fileController.editFile(file.id, editedFile)
+
+        then: 'i verify the file was edited'
+        1 * fileController.fileService.getFile(_) >> Optional.empty()
+        thrown(FileNotFoundException)
     }
 }
