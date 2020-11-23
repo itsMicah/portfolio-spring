@@ -47,6 +47,8 @@ public class FileController {
             @RequestParam(value = "tagStringList", required = false, defaultValue = "") String tagStringList) {
         logger.info("Creating a new file");
 
+        fileService.validateFileType(fileData);
+
         List<String> labelTags = Arrays.asList(tagStringList.toLowerCase().trim().split(","));
 
         File file = fileService.generateNewFile(fileData, description, title);
