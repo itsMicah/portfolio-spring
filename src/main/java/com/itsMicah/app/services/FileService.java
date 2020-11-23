@@ -3,6 +3,7 @@ package com.itsMicah.app.services;
 import com.itsMicah.app.domain.File;
 import com.itsMicah.app.exceptions.FileNotFoundException;
 import com.itsMicah.app.exceptions.InvalidFilePathException;
+import com.itsMicah.app.exceptions.InvalidFileTypeException;
 import com.itsMicah.app.repositories.FileRepository;
 import lombok.SneakyThrows;
 import org.apache.commons.io.FilenameUtils;
@@ -14,13 +15,20 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.activation.MimetypesFileTypeMap;
+import javax.imageio.ImageIO;
+import java.awt.*;
 import java.io.IOException;
 import java.nio.file.*;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class FileService {
+
+    private static final List<String> contentTypes = Arrays.asList("image/png", "image/jpeg", "image/gif");
 
     Logger logger = LoggerFactory.getLogger(FileService.class);
 
@@ -87,5 +95,12 @@ public class FileService {
 
     public Page<File> listAllByPage(Pageable pageable) {
         return fileRepository.findAll(pageable);
+    }
+
+    public void validateFileType(MultipartFile file) {
+        String fileContentType = file.getContentType();
+        if (! contentTypes.contains(fileContentType)) {
+            throw new InvalidFileTypeException();
+        }
     }
 }
