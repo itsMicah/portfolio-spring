@@ -1,6 +1,7 @@
 package com.itsMicah.app.controllers
 
 import com.itsMicah.app.domain.File
+import com.itsMicah.app.exceptions.FileNotFoundException
 import com.itsMicah.app.services.FileService
 import com.itsMicah.app.services.TagService
 import org.springframework.mock.web.MockMultipartFile
@@ -32,7 +33,7 @@ class FileControllerSpec extends Specification {
 
     void 'upload new file'() {
         when: 'i upload a new file'
-        def actualFileId = fileController.createFile(multipartFile, file.title, file.description, '')
+        Long actualFileId = fileController.createFile(multipartFile, file.title, file.description, '')
 
         then: 'i verify the file was generated, store, saved and tags added'
         1 * fileController.fileService.validateFileType(_)
@@ -45,4 +46,22 @@ class FileControllerSpec extends Specification {
         actualFileId == file.id
     }
 
+    void 'get file by id'() {
+        when: 'i fetch a file by id'
+        File actualFile = fileController.getFile(file.id)
+
+        then: 'i should receive the file'
+        1 * fileController.fileService.getFile(_) >> Optional.of(file)
+        actualFile.id == file.id
+    }
+
+    void 'get nonexistent file'() {
+        when: 'i fetch a file by id'
+        File actualFile = fileController.getFile(file.id)
+
+        then: 'i should receive the file'
+        1 * fileController.fileService.getFile(_) >> Optional.empty()
+        thrown(FileNotFoundException)
+        ! actualFile
+    }
 }
