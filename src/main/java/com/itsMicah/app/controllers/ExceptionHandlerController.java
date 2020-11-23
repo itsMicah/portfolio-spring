@@ -47,6 +47,13 @@ public class ExceptionHandlerController extends ResponseEntityExceptionHandler {
         return new ErrorResponse(404, exception.getMessage());
     }
 
+    @ExceptionHandler(InvalidFileTypeException.class)
+    @ResponseStatus(value = HttpStatus.NOT_FOUND)
+    @ResponseBody
+    public ErrorResponse handleInvalidFileTypeException(InvalidFileTypeException exception) {
+        return new ErrorResponse(400, exception.getMessage());
+    }
+
     @ExceptionHandler(InvalidFilePathException.class)
     @ResponseStatus(value = HttpStatus.BAD_REQUEST)
     @ResponseBody
