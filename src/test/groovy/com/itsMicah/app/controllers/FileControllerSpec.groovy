@@ -94,4 +94,13 @@ class FileControllerSpec extends Specification {
         1 * fileController.fileService.getFile(_) >> Optional.empty()
         thrown(FileNotFoundException)
     }
+
+    void 'delete file by id'() {
+        when: 'i delete a file by id'
+        Boolean actual = fileController.deleteFile(file.id)
+
+        then: 'the file should be deleted'
+        1 * fileController.fileService.deleteFile(_)
+        actual
+    }
 }
