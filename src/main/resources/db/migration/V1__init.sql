@@ -72,18 +72,6 @@ CREATE TABLE file (
     modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-CREATE TABLE file_tags (
-    id int NOT NULL AUTO_INCREMENT,
-    file_id int NOT NULL,
-    tag_id int NOT NULL,
-
-    PRIMARY KEY (id),
-    UNIQUE (file_id, tag_id),
-
-    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
-    modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
 CREATE TABLE slideshow (
     id int NOT NULL AUTO_INCREMENT,
 

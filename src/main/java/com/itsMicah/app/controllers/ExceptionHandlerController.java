@@ -60,4 +60,11 @@ public class ExceptionHandlerController extends ResponseEntityExceptionHandler {
     public ErrorResponse handleInvalidFilePathException(InvalidFilePathException exception) {
         return new ErrorResponse(400, exception.getMessage());
     }
+
+    @ExceptionHandler(UnableToDeleteFileException.class)
+    @ResponseStatus(value = HttpStatus.INTERNAL_SERVER_ERROR)
+    @ResponseBody
+    public ErrorResponse handleUnableToDeleteFileException(UnableToDeleteFileException exception) {
+        return new ErrorResponse(400, exception.getMessage());
+    }
 }

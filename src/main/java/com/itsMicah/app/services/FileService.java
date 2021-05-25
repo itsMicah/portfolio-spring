@@ -1,9 +1,11 @@
 package com.itsMicah.app.services;
 
+import com.google.cloud.storage.Blob;
 import com.itsMicah.app.domain.File;
 import com.itsMicah.app.exceptions.FileNotFoundException;
 import com.itsMicah.app.exceptions.InvalidFilePathException;
 import com.itsMicah.app.exceptions.InvalidFileTypeException;
+import com.itsMicah.app.exceptions.UnableToDeleteFileException;
 import com.itsMicah.app.repositories.FileRepository;
 import lombok.SneakyThrows;
 import org.apache.commons.io.FilenameUtils;
@@ -54,43 +56,8 @@ public class FileService {
         return new File(baseName, type, description, title);
     }
 
-    public Path storeFile(File file, MultipartFile fileData) {
-        String fileName = fileData.getOriginalFilename();
-        Path path = Paths.get(file.generateServerPath());
-
-        try {
-            byte[] bytes = fileData.getBytes();
-            Files.write(path, bytes);
-            return path;
-        } catch(IOException e) {
-            logger.error(
-                String.format("Error storing file: %s", fileName), e
-            );
-            return null;
-        }
-    }
-
     public void deleteFile(Long id) {
-        try {
-            Optional<File> file = getFile(id);
-
-            if (! file.isPresent()) {
-                throw new FileNotFoundException(id);
-            }
-
-            Path path = Paths.get(file.get().generateServerPath());
-            Files.delete(path);
-
-            fileRepository.deleteById(id);
-        } catch (IOException e) {
-            logger.error(
-                    String.format("Error deleting file by ID %s", id), e
-            );
-        }
-    }
-
-    public Page<File> searchAllByPage(Pageable pageable, List<String> tags) {
-        return fileRepository.searchFilesByTags(pageable, tags);
+        fileRepository.deleteById(id);
     }
 
     public Page<File> listAllByPage(Pageable pageable) {

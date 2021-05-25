@@ -2,10 +2,6 @@ package com.itsMicah.app.domain;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 @Entity
 @Table(name = File.tableName)
@@ -13,7 +9,6 @@ public class File {
 
     public static final String tableName = "file";
     private static final String baseUrl = "http://localhost:8080/public";
-    private static final String fileStorageLocation = System.getenv("PORTFOLIO_UPLOAD_FOLDER");
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,24 +28,8 @@ public class File {
     @Column()
     private String description;
 
-    @NotNull(message = "Path is required")
-    @Column(name = "path")
+    @Column()
     private String path;
-
-    @Transient
-    private List<String> labelTags;
-
-    private Date createdAt;
-
-    @ManyToMany(fetch = FetchType.LAZY,
-            cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
-            })
-    @JoinTable(name = "file_tags",
-            joinColumns = { @JoinColumn(name = "file_id") },
-            inverseJoinColumns = { @JoinColumn(name = "tag_id") })
-    private Set<Tag> tags = new HashSet<>();
 
     public File() { }
 
@@ -60,7 +39,7 @@ public class File {
         this.type = type;
         this.description = description;
         this.title = title;
-        this.path = String.format("%s/%s", baseUrl, getFileName());
+        this.path = "https://storage.googleapis.com/portfolio-230220.appspot.com/" + this.name;
     }
 
     public Long getId() {
@@ -91,34 +70,6 @@ public class File {
         this.description = description;
     }
 
-    public List<String> getLabelTags() {
-        return labelTags;
-    }
-
-    public void setLabelTags(List<String> labelTags) {
-        this.labelTags = labelTags;
-    }
-
-    public Set<Tag> getTags() {
-        return tags;
-    }
-
-    public void setTags(Set<Tag> tags) {
-        this.tags = tags;
-    }
-
-    public void setPath(String path) {
-        this.path = path;
-    }
-
-    public String getPath() {
-        return this.path;
-    }
-
-    public String generateServerPath() {
-        return String.format("%s/%s", fileStorageLocation, getFileName());
-    }
-
     public String getFileName() {
         return name + "." + type;
     }
@@ -129,5 +80,13 @@ public class File {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public String getPath() {
+        return path;
+    }
+
+    public void setPath(String path) {
+        this.path = path;
     }
 }

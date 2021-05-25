@@ -1,9 +1,11 @@
 package com.itsMicah.app.controllers;
 
+import com.google.cloud.storage.Blob;
 import com.itsMicah.app.domain.File;
 import com.itsMicah.app.dto.EditFile;
 import com.itsMicah.app.exceptions.FileNotFoundException;
 import com.itsMicah.app.services.FileService;
+import com.itsMicah.app.services.GoogleStorageService;
 import com.itsMicah.app.services.TagService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,37 +32,28 @@ public class FileController {
     Logger logger = LoggerFactory.getLogger(FileController.class);
     public FileService fileService;
     public TagService tagService;
+    public GoogleStorageService googleStorageService;
 
     public FileController() { }
 
     @Autowired
-    public FileController(FileService fileService, TagService tagService) {
+    public FileController(FileService fileService, TagService tagService, GoogleStorageService googleStorageService) {
         this.fileService = fileService;
         this.tagService = tagService;
+        this.googleStorageService = googleStorageService;
     }
 
     @PostMapping()
     public Long createFile(
             @RequestParam("fileData") MultipartFile fileData,
             @RequestParam(value = "title", required = false) String title,
-            @RequestParam(value = "description", required = false, defaultValue = "") String description,
-            @RequestParam(value = "tagStringList", required = false, defaultValue = "") String tagStringList) {
-        logger.info("Creating a new file");
-
+            @RequestParam(value = "description", required = false, defaultValue = "") String description
+    ) {
         fileService.validateFileType(fileData);
-
-        List<String> labelTags = Arrays.asList(tagStringList.toLowerCase().trim().split(","));
-
         File file = fileService.generateNewFile(fileData, description, title);
-
-        fileService.storeFile(file, fileData);
-
+        this.googleStorageService.createFile(file, fileData);
         file = fileService.saveFile(file);
-        Long fileId = file.getId();
-
-        tagService.updateFileTags(labelTags, fileId);
-
-        return fileId;
+        return file.getId();
     }
 
     @RequestMapping(value = "/{id}", method = RequestMethod.GET, produces = {"application/json"})
@@ -88,8 +81,6 @@ public class FileController {
         updatedFile.setDescription(file.getDescription());
 
         fileService.saveFile(updatedFile);
-
-        tagService.updateFileTags(file.getLabelTags(), id);
     }
 
     @RequestMapping(value = "/{id}", method = RequestMethod.DELETE, produces = {"application/json"})
@@ -98,17 +89,6 @@ public class FileController {
     public boolean deleteFile(@PathVariable Long id) {
         fileService.deleteFile(id);
         return true;
-    }
-
-    @PostMapping("/search")
-    public Page<File> searchFiles(
-            @Valid @RequestBody List<String> tags,
-            @RequestParam(name = "page", defaultValue = "0", required = false) int page,
-            @RequestParam(name = "size", defaultValue = "10", required = false) int size, UriComponentsBuilder uriBuilder,
-            HttpServletResponse response
-    ) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Order.asc("id")));
-        return fileService.searchAllByPage(pageable, tags);
     }
 
     @GetMapping(params = { "page", "size" })

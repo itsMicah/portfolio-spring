@@ -62,7 +62,7 @@ class SlideshowControllerSpec extends Specification {
         updatedSlideshow.slides = slides
 
         when:
-        slideshowController.editSlideshow(id, updatedSlideshow)ss
+        slideshowController.editSlideshow(id, updatedSlideshow)
 
         then:
         1 * slideshowController.slideshowService.getSlideshow(_) >> slideshow

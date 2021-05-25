@@ -1,5 +1,6 @@
 package com.itsMicah.app.services
 
+import com.itsMicah.app.domain.File
 import com.itsMicah.app.exceptions.InvalidFileTypeException
 import com.itsMicah.app.repositories.FileRepository
 import org.springframework.mock.web.MockMultipartFile
@@ -10,9 +11,16 @@ class FileServiceSpec extends Specification {
 
     FileService fileService
 
+    File file
+
     void setup() {
         fileService = new FileService()
         fileService.fileRepository = Mock(FileRepository)
+
+        file = new File()
+        file.id = 1
+        file.title = 'test title'
+        file.description = 'test description'
     }
 
     void 'valid file type upload'() {
@@ -37,6 +45,14 @@ class FileServiceSpec extends Specification {
 
         then: 'i verify the file is rejected'
         thrown(InvalidFileTypeException)
+    }
+
+    void 'delete file by id'() {
+        when: 'i delete a file by id'
+        fileService.deleteFile(file.id)
+
+        then: 'the file should be deleted'
+        1 * fileService.fileRepository.deleteById(_)
     }
 
 }

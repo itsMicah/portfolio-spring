@@ -1,7 +1,5 @@
 package com.itsMicah.app.controllers;
 
-import com.itsMicah.app.domain.File;
-import com.itsMicah.app.exceptions.FileNotFoundException;
 import com.itsMicah.app.exceptions.PostNotFoundException;
 import com.itsMicah.app.domain.Post;
 import com.itsMicah.app.domain.Tag;
@@ -64,30 +62,6 @@ public class TagController {
         }
         for (String tagName : tags) {
             tagService.dissociatePostTag(postId, tagName.toLowerCase().trim());
-        }
-    }
-
-    @PostMapping("/file/{fileId}")
-    public void associateFileTag(@PathVariable Long fileId, @Valid @RequestBody List<String> tags) {
-        logger.info("Associating tags to file");
-        Optional<File> file = this.fileService.getFile(fileId);
-        if (! file.isPresent()) {
-            throw new FileNotFoundException(fileId);
-        }
-
-        for (String tagName : tags) {
-            tagService.associateFileTag(fileId, tagName.toLowerCase().trim());
-        }
-    }
-
-    @DeleteMapping("/file/{fileId}")
-    public void dissociateFileTag(@PathVariable Long fileId, @Valid @RequestBody List<String> tags) {
-        Optional<File> file = this.fileService.getFile(fileId);
-        if (! file.isPresent()) {
-            throw new FileNotFoundException(fileId);
-        }
-        for (String tagName : tags) {
-            tagService.dissociateFileTag(fileId, tagName.toLowerCase().trim());
         }
     }
 

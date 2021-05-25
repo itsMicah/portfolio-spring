@@ -4,6 +4,7 @@ import com.itsMicah.app.domain.File
 import com.itsMicah.app.dto.EditFile
 import com.itsMicah.app.exceptions.FileNotFoundException
 import com.itsMicah.app.services.FileService
+import com.itsMicah.app.services.GoogleStorageService
 import com.itsMicah.app.services.TagService
 import org.springframework.mock.web.MockMultipartFile
 import org.springframework.web.multipart.MultipartFile
@@ -21,6 +22,7 @@ class FileControllerSpec extends Specification {
         fileController = new FileController()
         fileController.fileService = Mock(FileService)
         fileController.tagService = Mock(TagService)
+        fileController.googleStorageService = Mock(GoogleStorageService)
 
         // new file
         javaFile = new java.io.File('./src/main/resources/lol.jpg')
@@ -28,20 +30,20 @@ class FileControllerSpec extends Specification {
 
         file = new File()
         file.id = 1
+        file.name = 'test file'
         file.title = 'test file'
         file.description = 'test description'
     }
 
     void 'upload new file'() {
         when: 'i upload a new file'
-        Long actualFileId = fileController.createFile(multipartFile, file.title, file.description, '')
+        Long actualFileId = fileController.createFile(multipartFile, file.title, file.description)
 
         then: 'i verify the file was generated, store, saved and tags added'
         1 * fileController.fileService.validateFileType(_)
         1 * fileController.fileService.generateNewFile(*_) >> file
-        1 * fileController.fileService.storeFile(*_)
+        1 * fileController.googleStorageService.createFile(*_)
         1 * fileController.fileService.saveFile(_) >> file
-        1 * fileController.tagService.updateFileTags(*_)
 
         and: 'i verify the file was successfully returned'
         actualFileId == file.id
@@ -78,7 +80,6 @@ class FileControllerSpec extends Specification {
         then: 'i verify the file was edited'
         1 * fileController.fileService.getFile(_) >> Optional.of(file)
         1 * fileController.fileService.saveFile(_)
-        1 * fileController.tagService.updateFileTags(*_)
     }
 
     void 'edit nonexistent file'() {
