@@ -25,8 +25,7 @@ public class Slideshow {
 
     @ManyToMany(fetch = FetchType.LAZY,
             cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
+                    CascadeType.PERSIST
             })
     @JoinTable(name = "slideshow_slide",
             joinColumns = { @JoinColumn(name = "slide_id") },
@@ -60,6 +59,10 @@ public class Slideshow {
     }
 
     public Iterable<Long> getSlideIds() {
+        return this.slideIds;
+    }
+
+    public Iterable<Long> getIdsFromSlides() {
         List<Long> newSlideIds = new ArrayList<Long>();
 
         for (Slide slide : slides) {

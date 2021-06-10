@@ -58,7 +58,9 @@ public class SlideshowController {
     public Slideshow getSlideshow(@PathVariable Long id) {
         logger.debug("Get slideshow by id", id);
 
-        return slideshowService.getSlideshow(id);
+        Slideshow slideshow = slideshowService.getSlideshow(id);
+        slideshow.setSlideIds(slideshow.getIdsFromSlides());
+        return slideshow;
     }
 
     @RequestMapping(value = "/{id}", method = RequestMethod.PUT, produces = {"application/json"})
