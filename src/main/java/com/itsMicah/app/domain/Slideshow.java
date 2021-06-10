@@ -1,10 +1,10 @@
 package com.itsMicah.app.domain;
 
+import com.sun.xml.internal.xsom.impl.scd.Iterators;
+
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 @Entity
 @Table(name = Slideshow.tableName)
@@ -60,7 +60,13 @@ public class Slideshow {
     }
 
     public Iterable<Long> getSlideIds() {
-        return slideIds;
+        List<Long> newSlideIds = new ArrayList<Long>();
+
+        for (Slide slide : slides) {
+            newSlideIds.add(slide.getId());
+        }
+
+        return newSlideIds;
     }
 
     public void setSlideIds(Iterable<Long> slideIds) {
