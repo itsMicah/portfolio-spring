@@ -7,6 +7,10 @@ public class Email {
     @NotNull(message = "Subject is required")
     private String subject;
 
+    private String header;
+
+    private String preheader;
+
     private String buttonText;
 
     private String buttonLink;
@@ -63,5 +67,21 @@ public class Email {
 
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
+    }
+
+    public String getHeader() {
+        return header;
+    }
+
+    public void setHeader(String header) {
+        this.header = header;
+    }
+
+    public String getPreheader() {
+        return preheader;
+    }
+
+    public void setPreheader(String preheader) {
+        this.preheader = preheader;
     }
 }

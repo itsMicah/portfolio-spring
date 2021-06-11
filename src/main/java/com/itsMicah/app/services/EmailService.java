@@ -24,6 +24,8 @@ public class EmailService {
     public JsonObject createEmailConfig(Email email) {
         JsonObject customArgs = new JsonObject();
         customArgs.addProperty("title", email.getTitle());
+        customArgs.addProperty("preheader", email.getPreheader());
+        customArgs.addProperty("header", email.getHeader());
         customArgs.addProperty("postPreview", email.getSubtitle());
         customArgs.addProperty("buttonLink", email.getButtonLink());
         customArgs.addProperty("buttonText", email.getButtonText());
@@ -44,6 +46,7 @@ public class EmailService {
         personalization.add("from", from);
         personalization.add("to", to);
         personalization.add("dynamic_template_data", customArgs);
+        personalization.addProperty("subject", email.getSubject());
 
         personalizations.add(personalization);
 
@@ -51,6 +54,7 @@ public class EmailService {
         body.addProperty("template_id", templateId);
         body.add("from", from);
         body.add("personalizations", personalizations);
+        body.addProperty("subject", email.getSubject());
 
         return body;
     }
