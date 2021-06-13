@@ -67,4 +67,11 @@ public class ExceptionHandlerController extends ResponseEntityExceptionHandler {
     public ErrorResponse handleUnableToDeleteFileException(UnableToDeleteFileException exception) {
         return new ErrorResponse(400, exception.getMessage());
     }
+
+    @ExceptionHandler(GenericErrorException.class)
+    @ResponseStatus(value = HttpStatus.INTERNAL_SERVER_ERROR)
+    @ResponseBody
+    public ErrorResponse handleGenericErrorException(GenericErrorException exception) {
+        return new ErrorResponse(500, exception.getMessage());
+    }
 }

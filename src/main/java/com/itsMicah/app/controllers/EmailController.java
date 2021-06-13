@@ -1,6 +1,7 @@
 package com.itsMicah.app.controllers;
 
-import com.itsMicah.app.domain.Email;
+import com.itsMicah.app.dto.Email;
+import com.itsMicah.app.dto.Subscribe;
 import com.itsMicah.app.services.EmailService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,6 +32,14 @@ public class EmailController {
         logger.debug("Trying to send email", email);
 
         emailService.sendEmail(email);
+    }
+
+    @PostMapping("/subscribe")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void sendEmail(@Valid @RequestBody Subscribe subscribe) {
+        logger.debug("Trying to subscribe user");
+
+        emailService.subscribe(subscribe);
     }
 
 }

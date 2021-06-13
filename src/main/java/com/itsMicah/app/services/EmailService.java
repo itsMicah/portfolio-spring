@@ -2,8 +2,9 @@ package com.itsMicah.app.services;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.itsMicah.app.controllers.PostController;
-import com.itsMicah.app.domain.Email;
+import com.itsMicah.app.dto.Email;
+import com.itsMicah.app.dto.Subscribe;
+import com.itsMicah.app.exceptions.GenericErrorException;
 import com.sendgrid.Method;
 import com.sendgrid.Request;
 import com.sendgrid.Response;
@@ -16,6 +17,8 @@ import java.io.IOException;
 
 @Service
 public class EmailService {
+
+    SendGrid sg = new SendGrid(System.getenv("SENDGRID_API_KEY"));
 
     final String templateId = "d-b32d06f973a24735824b80924ddc97a6";
 
@@ -61,7 +64,6 @@ public class EmailService {
 
     public void sendEmail(Email email) {
         try {
-            SendGrid sg = new SendGrid(System.getenv("SENDGRID_API_KEY"));
             Request request = new Request();
             request.setMethod(Method.POST);
             request.setEndpoint("mail/send");
@@ -75,6 +77,30 @@ public class EmailService {
 //            System.out.println(response.getHeaders());
         } catch (IOException error) {
             logger.error("Error sending email", error);
+        }
+    }
+
+    public void subscribe(Subscribe subscribe) {
+        try {
+            Request request = new Request();
+            request.setMethod(Method.PUT);
+            request.setEndpoint("marketing/contacts");
+
+            JsonObject body = new JsonObject();
+            JsonArray contacts = new JsonArray();
+
+            JsonObject newContact = new JsonObject();
+            newContact.addProperty("email", subscribe.getEmail());
+
+            contacts.add(newContact);
+            body.add("contacts", contacts);
+
+            request.setBody(body.toString());
+
+            Response response = sg.api(request);
+        } catch (IOException error) {
+            logger.error("Error adding subscriber", error);
+            throw new GenericErrorException(error);
         }
     }
 

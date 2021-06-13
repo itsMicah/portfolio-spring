@@ -1,4 +1,4 @@
-package com.itsMicah.app.domain;
+package com.itsMicah.app.dto;
 
 import javax.validation.constraints.NotNull;
 
