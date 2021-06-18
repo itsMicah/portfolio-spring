@@ -44,13 +44,13 @@ public class EmailController {
         return emailService.listAllByPage(pageable);
     }
 
-    @PostMapping()
+    @PostMapping("/send/newsletter")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public Long sendEmail(@Valid @RequestBody Email email) {
         logger.debug("Trying to send email", email);
 
         Long id = emailService.saveEmail(email);
-        emailService.sendWithMailGun(email);
+        emailService.sendNewsletter(email);
         return id;
     }
 
@@ -78,5 +78,6 @@ public class EmailController {
         logger.debug("Trying to subscribe user");
 
         emailService.subscribeToMailGun(subscribe);
+        emailService.sendWelcomeEmail();
     }
 }
