@@ -74,4 +74,11 @@ public class ExceptionHandlerController extends ResponseEntityExceptionHandler {
     public ErrorResponse handleGenericErrorException(GenericErrorException exception) {
         return new ErrorResponse(500, exception.getMessage());
     }
+
+    @ExceptionHandler(EmailNotFoundException.class)
+    @ResponseStatus(value = HttpStatus.INTERNAL_SERVER_ERROR)
+    @ResponseBody
+    public ErrorResponse handleEmailNotFoundException(EmailNotFoundException exception) {
+        return new ErrorResponse(404, exception.getMessage());
+    }
 }

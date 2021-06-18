@@ -35,10 +35,12 @@ public class FileService {
     Logger logger = LoggerFactory.getLogger(FileService.class);
 
     FileRepository fileRepository;
+    GoogleStorageService googleStorageService;
 
     @Autowired
-    public FileService(FileRepository fileRepository) {
+    public FileService(FileRepository fileRepository, GoogleStorageService googleStorageService) {
         this.fileRepository = fileRepository;
+        this.googleStorageService = googleStorageService;
     }
 
     public File saveFile(File file) {
@@ -57,6 +59,11 @@ public class FileService {
     }
 
     public void deleteFile(Long id) {
+        Optional<File> file = getFile(id);
+        if (!file.isPresent()) {
+            throw new FileNotFoundException(id);
+        }
+        googleStorageService.deleteFile(file.get());
         fileRepository.deleteById(id);
     }
 

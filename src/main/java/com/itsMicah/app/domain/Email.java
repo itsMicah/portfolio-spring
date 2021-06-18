@@ -1,25 +1,53 @@
-package com.itsMicah.app.dto;
+package com.itsMicah.app.domain;
 
+import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+import java.util.Date;
 
+@Entity
+@Table(name = Email.tableName)
 public class Email {
 
+    public static final String tableName = "email";
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @NotNull(message = "Subject is required")
+    @Column()
     private String subject;
 
+    @Column()
     private String header;
 
+    @Column()
     private String preheader;
 
+    @Column()
     private String buttonText;
 
+    @Column()
     private String buttonLink;
 
+    @Column()
     private String title;
 
+    @Column()
     private String subtitle;
 
+    @Column()
     private String imageUrl;
+
+    private Date createdAt;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getSubject() {
         return subject;

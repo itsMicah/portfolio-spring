@@ -1,12 +1,17 @@
 package com.itsMicah.app.services;
 
 import com.itsMicah.app.domain.Email;
+import com.itsMicah.app.domain.Slideshow;
 import com.itsMicah.app.dto.Subscribe;
 import com.itsMicah.app.repositories.EmailRepository;
 import okhttp3.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class EmailService {
@@ -24,6 +29,18 @@ public class EmailService {
     public Long saveEmail(Email email) {
         Email newEmail = this.emailRepository.save(email);
         return newEmail.getId();
+    }
+
+    public Optional<Email> getEmail(Long id) {
+        return this.emailRepository.findById(id);
+    }
+
+    public void deleteEmail(Long id) {
+        this.emailRepository.deleteById(id);
+    }
+
+    public Page<Email> listAllByPage(Pageable page) {
+        return emailRepository.findAll(page);
     }
 
     public void subscribeToMailGun(Subscribe subscribe) {

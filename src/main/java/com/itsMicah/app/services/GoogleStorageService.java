@@ -25,5 +25,10 @@ public class GoogleStorageService {
         return storage.create(blobInfo, fileData.getBytes());
     }
 
+    public void deleteFile(com.itsMicah.app.domain.File file) {
+        Storage storage = StorageOptions.newBuilder().setProjectId("portfolio-230220").build().getService();
+        storage.delete(bucketName, file.getName());
+    }
+
 
 }

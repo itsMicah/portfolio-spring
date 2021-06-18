@@ -105,3 +105,22 @@ CREATE TABLE slideshow_slide (
     created_at timestamp DEFAULT CURRENT_TIMESTAMP,
     modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
+
+CREATE TABLE email (
+     id int NOT NULL AUTO_INCREMENT,
+     subject VARCHAR(100),
+     header VARCHAR(100),
+     preheader VARCHAR(100),
+     button_text VARCHAR(100),
+     button_link VARCHAR(100),
+     title VARCHAR(200),
+     subtitle VARCHAR(100),
+     image_url VARCHAR(200),
+     PRIMARY KEY (id),
+
+     created_by VARCHAR(50),
+     modified_by VARCHAR(50),
+
+     created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+     modified_at timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
