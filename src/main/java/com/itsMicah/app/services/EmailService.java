@@ -1,107 +1,90 @@
 package com.itsMicah.app.services;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.itsMicah.app.dto.Email;
+import com.itsMicah.app.domain.Email;
 import com.itsMicah.app.dto.Subscribe;
-import com.itsMicah.app.exceptions.GenericErrorException;
-import com.sendgrid.Method;
-import com.sendgrid.Request;
-import com.sendgrid.Response;
-import com.sendgrid.SendGrid;
+import com.itsMicah.app.repositories.EmailRepository;
+import okhttp3.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
-
 @Service
 public class EmailService {
 
-    SendGrid sg = new SendGrid(System.getenv("SENDGRID_API_KEY"));
+    EmailRepository emailRepository;
 
-    final String templateId = "d-b32d06f973a24735824b80924ddc97a6";
+    String mailGunKey = System.getenv("MAILGUN");
 
     Logger logger = LoggerFactory.getLogger(EmailService.class);
 
-    public JsonObject createEmailConfig(Email email) {
-        JsonObject customArgs = new JsonObject();
-        customArgs.addProperty("title", email.getTitle());
-        customArgs.addProperty("preheader", email.getPreheader());
-        customArgs.addProperty("header", email.getHeader());
-        customArgs.addProperty("postPreview", email.getSubtitle());
-        customArgs.addProperty("buttonLink", email.getButtonLink());
-        customArgs.addProperty("buttonText", email.getButtonText());
-        customArgs.addProperty("imageUrl", email.getImageUrl());
-
-        JsonObject from = new JsonObject();
-        from.addProperty("email", "bot@itsmicah.io");
-        from.addProperty("name", "itsMicah");
-
-        JsonArray to = new JsonArray();
-        JsonObject recipient = new JsonObject();
-        recipient.addProperty("email", "prescottmicah@gmail.com");
-        to.add(recipient);
-
-        JsonArray personalizations = new JsonArray();
-
-        JsonObject personalization = new JsonObject();
-        personalization.add("from", from);
-        personalization.add("to", to);
-        personalization.add("dynamic_template_data", customArgs);
-        personalization.addProperty("subject", email.getSubject());
-
-        personalizations.add(personalization);
-
-        JsonObject body = new JsonObject();
-        body.addProperty("template_id", templateId);
-        body.add("from", from);
-        body.add("personalizations", personalizations);
-        body.addProperty("subject", email.getSubject());
-
-        return body;
+    EmailService(EmailRepository emailRepository) {
+        this.emailRepository = emailRepository;
     }
 
-    public void sendEmail(Email email) {
-        try {
-            Request request = new Request();
-            request.setMethod(Method.POST);
-            request.setEndpoint("mail/send");
-
-            JsonObject body = createEmailConfig(email);
-
-            request.setBody(body.toString());
-            Response response = sg.api(request);
-            logger.debug("Sendgrid response: " + response.getStatusCode());
-//            System.out.println(response.getBody());
-//            System.out.println(response.getHeaders());
-        } catch (IOException error) {
-            logger.error("Error sending email", error);
-        }
+    public Long saveEmail(Email email) {
+        Email newEmail = this.emailRepository.save(email);
+        return newEmail.getId();
     }
 
-    public void subscribe(Subscribe subscribe) {
+    public void subscribeToMailGun(Subscribe subscribe) {
         try {
-            Request request = new Request();
-            request.setMethod(Method.PUT);
-            request.setEndpoint("marketing/contacts");
+            OkHttpClient client = new OkHttpClient().newBuilder()
+                    .build();
+            Request.Builder request = new Request.Builder();
+            HttpUrl.Builder url = getSubscribersUrl();
+            url.addQueryParameter("address", subscribe.getEmail());
 
-            JsonObject body = new JsonObject();
-            JsonArray contacts = new JsonArray();
+            request.url(url.build()).post(RequestBody.create("", null))
+                    .addHeader("Authorization", "Basic YXBpOjcwMzI5Y2FkZjE1YTkzNzhhOTQ5ZjViZjFlNTk4NmZjLTI0ZTJhYzY0LTRhOTI1ZmI5");
 
-            JsonObject newContact = new JsonObject();
-            newContact.addProperty("email", subscribe.getEmail());
-
-            contacts.add(newContact);
-            body.add("contacts", contacts);
-
-            request.setBody(body.toString());
-
-            Response response = sg.api(request);
-        } catch (IOException error) {
+            client.newCall(request.build()).execute();
+        } catch (Exception error) {
             logger.error("Error adding subscriber", error);
-            throw new GenericErrorException(error);
         }
     }
 
+    public void sendWithMailGun(Email email) {
+        try {
+            OkHttpClient client = new OkHttpClient().newBuilder()
+                    .build();
+            MultipartBody.Builder body = new MultipartBody.Builder().setType(MultipartBody.FORM);
+            body.addFormDataPart("v:title", email.getTitle());
+            body.addFormDataPart("v:preheader", email.getPreheader());
+            body.addFormDataPart("v:buttonText", email.getButtonText());
+            body.addFormDataPart("v:buttonLink", email.getButtonLink());
+            body.addFormDataPart("v:header", email.getHeader());
+            body.addFormDataPart("v:subtitle", email.getSubtitle());
+            body.addFormDataPart("v:imageUrl", email.getImageUrl());
+
+            Request.Builder request = new Request.Builder();
+            HttpUrl.Builder url = getMessageUrl();
+            url.addQueryParameter("to", "info@email.itsmicah.io");
+            url.addQueryParameter("from", "bot@itsmicah.io");
+            url.addQueryParameter("template", "newsletter");
+            url.addQueryParameter("subject", email.getSubject());
+
+            request.url(url.build())
+                    .method("POST", body.build())
+                    .addHeader("Authorization", "Basic YXBpOjcwMzI5Y2FkZjE1YTkzNzhhOTQ5ZjViZjFlNTk4NmZjLTI0ZTJhYzY0LTRhOTI1ZmI5");
+            client.newCall(request.build()).execute();
+        } catch (Exception error) {
+            logger.error("Error sending email through mailgun", error);
+        }
+    }
+
+    private HttpUrl.Builder getBaseUrl() {
+        return new HttpUrl.Builder()
+                .scheme("https")
+                .host("api.mailgun.net")
+                .addPathSegment("v3")
+                .addPathSegment("email.itsmicah.io");
+    }
+
+    private HttpUrl.Builder getMessageUrl() {
+        return getBaseUrl().addPathSegment("messages");
+    }
+
+    private HttpUrl.Builder getSubscribersUrl() {
+        return getBaseUrl().addPathSegment("members");
+    }
 }
