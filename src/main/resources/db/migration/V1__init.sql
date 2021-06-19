@@ -20,6 +20,7 @@ CREATE TABLE post (
     body VARCHAR(1000) NOT NULL,
     subtitle VARCHAR(250),
     youtube_video_id VARCHAR(100),
+    sound_cloud_url VARCHAR(500),
     preview VARCHAR(255),
     featured bit,
     PRIMARY KEY (id),

@@ -31,6 +31,9 @@ public class Post extends Auditable<String> {
     private String youtubeVideoId;
 
     @Column()
+    private String soundCloudUrl;
+
+    @Column()
     private String preview;
 
     @Column()
@@ -119,5 +122,13 @@ public class Post extends Auditable<String> {
 
     public void setFeatured(Boolean featured) {
         this.featured = featured;
+    }
+
+    public String getSoundCloudUrl() {
+        return soundCloudUrl;
+    }
+
+    public void setSoundCloudUrl(String soundCloudUrl) {
+        this.soundCloudUrl = soundCloudUrl;
     }
 }

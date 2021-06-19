@@ -60,6 +60,7 @@ public class PostController {
         updatedPost.setSubtitle(post.getSubtitle());
         updatedPost.setBody(post.getBody());
         updatedPost.setYoutubeVideoId(post.getYoutubeVideoId());
+        updatedPost.setSoundCloudUrl(post.getSoundCloudUrl());
         updatedPost.setPreview(post.getPreview());
         updatedPost.setFeatured(post.getFeatured());
 
