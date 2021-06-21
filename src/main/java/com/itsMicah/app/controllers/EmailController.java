@@ -78,6 +78,6 @@ public class EmailController {
         logger.debug("Trying to subscribe user");
 
         emailService.subscribeToMailGun(subscribe);
-        emailService.sendWelcomeEmail();
+        emailService.sendWelcomeEmail(subscribe);
     }
 }

@@ -39,7 +39,7 @@ public class File {
         this.type = type;
         this.description = description;
         this.title = title;
-        this.path = "https://storage.googleapis.com/portfolio-230220.appspot.com/" + this.name;
+        this.path = System.getenv("BUCKET_URL") + this.name;
     }
 
     public Long getId() {

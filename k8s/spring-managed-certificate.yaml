@@ -1,0 +1,7 @@
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: portfolio-spring-cert-2
+spec:
+  domains:
+    - api.itsmicah.io

@@ -1,2 +1,2 @@
 INSERT INTO `user` (`id`, `email`, `password`, `name`, `created`, `updated`) VALUES
-('1', 'prescottmicah@gmail.com', '$2a$10$W1016T5nZLNOzZpCuhNY5eqYdl6nYd7a3Vx6p.et1DHLgJuqfXJFO', 'Micah Prescott', '2020-05-19 23:18:19', '2020-05-19 23:18:19');
+('1', 'prescottmicah@gmail.com', '$2a$10$B17QvUrGre7tv0sxiHDyt.u.c9ivjORJHVVfozDDda7Hewrj5YDUK', 'Micah Prescott', '2020-05-19 23:18:19', '2020-05-19 23:18:19');

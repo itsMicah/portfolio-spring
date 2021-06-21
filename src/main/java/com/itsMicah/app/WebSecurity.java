@@ -2,7 +2,6 @@ package com.itsMicah.app;
 
 
 import com.itsMicah.app.services.UserDetailsServiceImpl;
-import com.sun.tools.javac.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
@@ -16,9 +15,6 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.Arrays;
-import java.util.Collections;
-
-import static com.itsMicah.app.SecurityConstants.SIGN_UP_URL;
 
 @EnableWebSecurity
 public class WebSecurity extends WebSecurityConfigurerAdapter {
@@ -33,15 +29,14 @@ public class WebSecurity extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         http.cors().and().csrf().disable().authorizeRequests()
-                .antMatchers(HttpMethod.POST, SIGN_UP_URL, "/login").permitAll()
+                .antMatchers(HttpMethod.POST, "/login").permitAll()
                 .antMatchers(HttpMethod.GET, "/post**", "/post/**").permitAll()
                 .antMatchers(HttpMethod.POST, "/email/subscribe").permitAll()
                 .antMatchers(HttpMethod.GET, "/tag**", "/tag/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/slideshow**", "/slideshow/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/slide**", "/slide/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/slide/name/**", "/slide/**").permitAll()
-                .antMatchers("/public/**").permitAll()
-                .antMatchers("/public/**/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/").permitAll()
                 .anyRequest().authenticated()
                 .and()
                 .addFilter(new JWTAuthenticationFilter(authenticationManager()))
@@ -57,25 +52,13 @@ public class WebSecurity extends WebSecurityConfigurerAdapter {
 
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
-//        final UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-//        CorsConfiguration configuration = new CorsConfiguration();
-//        configuration.setAllowedOrigins(Arrays.asList("http://192.168.118.179:3000"));
-////        configuration.setAllowedOrigins(Arrays.asList("*"));
-////        configuration.setAllowedOrigins(List.of("http://localhost:3000", "192.168.118.179"));
-//        configuration.setAllowedMethods(Arrays.asList("GET","POST","PUT","DELETE"));
-//        configuration.setAllowCredentials(true);
-//        //the below three lines will add the relevant CORS response headers
-//        configuration.addAllowedOrigin("*");
-//        configuration.addAllowedHeader("*");
-//        configuration.addAllowedMethod("*");
-//        source.registerCorsConfiguration("/**", configuration);
-//        return source;
-CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList("*"));
-        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(Arrays.asList("authorization", "content-type", "x-auth-token"));
-        configuration.setExposedHeaders(Arrays.asList("x-auth-token"));
-    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        final UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(Arrays.asList("https://itsmicah.io", "https://www.itsmicah.io", "itsmicah.io", "http://localhost:3000"));
+        configuration.setAllowedMethods(Arrays.asList("GET","POST","PUT","DELETE","OPTIONS"));
+        configuration.addAllowedHeader("*");
+        configuration.setAllowCredentials(true);
+        //the below three lines will add the relevant CORS response headers
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }

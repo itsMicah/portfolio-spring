@@ -1,7 +1,5 @@
 package com.itsMicah.app.domain;
 
-import com.sun.xml.internal.xsom.impl.scd.Iterators;
-
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import java.util.*;

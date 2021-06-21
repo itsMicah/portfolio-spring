@@ -13,11 +13,11 @@ import java.nio.file.Paths;
 @Service
 public class GoogleStorageService {
 
-    final static private String bucketName = "portfolio-230220.appspot.com";
+    final static private String bucketName = System.getenv("STORAGE_BUCKET");
 
     @SneakyThrows
     public Blob createFile(com.itsMicah.app.domain.File file, MultipartFile fileData) {
-        Storage storage = StorageOptions.newBuilder().setProjectId("portfolio-230220").build().getService();
+        Storage storage = StorageOptions.newBuilder().setProjectId("website-317315").build().getService();
         String objectName = file.getName();
         BlobId blobId = BlobId.of(bucketName, objectName);
 
@@ -26,7 +26,7 @@ public class GoogleStorageService {
     }
 
     public void deleteFile(com.itsMicah.app.domain.File file) {
-        Storage storage = StorageOptions.newBuilder().setProjectId("portfolio-230220").build().getService();
+        Storage storage = StorageOptions.newBuilder().setProjectId("website-317315").build().getService();
         storage.delete(bucketName, file.getName());
     }
 

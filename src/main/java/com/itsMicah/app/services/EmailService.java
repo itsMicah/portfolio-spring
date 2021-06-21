@@ -18,7 +18,7 @@ public class EmailService {
 
     EmailRepository emailRepository;
 
-    String basicAuth = "api:%s" + System.getenv("MAILGUN");
+    String basicAuth = "api:" + System.getenv("MAILGUN");
     final String mailGunKey = Base64.getEncoder().encodeToString(basicAuth.getBytes());
     final String authorization = "Basic " + mailGunKey;
     final String from = "Micah <me@itsmicah.io>";
@@ -64,14 +64,18 @@ public class EmailService {
         }
     }
 
-    public void sendWelcomeEmail() {
+    public void sendWelcomeEmail(Subscribe subscribe) {
         HttpUrl.Builder url = getMessageUrl();
-        url.addQueryParameter("to", to);
+        url.addQueryParameter("to", subscribe.getEmail());
         url.addQueryParameter("from", from);
         url.addQueryParameter("template", "welcome");
         url.addQueryParameter("subject", "You were subscribed to email updates from itsMicah.io");
 
-        sendWithMailGun(url);
+        MultipartBody.Builder body = new MultipartBody.Builder().setType(MultipartBody.FORM);
+        body.addFormDataPart("v:preheader", "You will now receive email updates from Micah!");
+        body.addFormDataPart("v:imageUrl", "https://storage.googleapis.com/micerbeats-website/1624289275667-vibraphone-reds-1");
+
+        sendWithMailGun(url, body);
     }
 
     public void sendNewsletter(Email email) {
@@ -124,6 +128,7 @@ public class EmailService {
                     .method("POST", body.build())
                     .addHeader("Authorization", authorization);
             client.newCall(request.build()).execute();
+            logger.info("Sent email to mailgun");
         } catch (Exception error) {
             logger.error("Error sending email through mailgun", error);
         }
@@ -157,6 +162,12 @@ public class EmailService {
     }
 
     private HttpUrl.Builder getSubscribersUrl() {
-        return getBaseUrl().addPathSegment("members");
+        return new HttpUrl.Builder()
+                .scheme("https")
+                .host("api.mailgun.net")
+                .addPathSegment("v3")
+                .addPathSegment("lists")
+                .addPathSegment("info@email.itsmicah.io")
+                .addPathSegment("members");
     }
 }

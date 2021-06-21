@@ -1,12 +1,16 @@
-FROM openjdk:8-jdk-alpine
+FROM adoptopenjdk/openjdk11:alpine-jre
 
 VOLUME /tmp
-COPY target/app.jar app.jar
+COPY target/app-0.0.1-SNAPSHOT.jar app.jar
+COPY k8s/migrate.sh migrate.sh
+COPY k8s/my.conf my.conf
 
-RUN mkdir -p /data/upload/
+RUN apk update
+RUN apk upgrade
+RUN apk add bash
 
-ENV PORTFOLIO_UPLOAD_FOLDER /data/upload
+ENV DB_USER=website-sql
 
-EXPOSE 8080:8080
+EXPOSE 80:8080
 
 ENTRYPOINT ["java","-jar","/app.jar"]
