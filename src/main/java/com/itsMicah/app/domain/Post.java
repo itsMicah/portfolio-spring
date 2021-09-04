@@ -68,6 +68,13 @@ public class Post extends Auditable<String> {
             inverseJoinColumns = { @JoinColumn(name = "tag_id") })
     private Set<Tag> tags = new HashSet<>();
 
+    @OneToOne()
+    @JoinColumn(name = "slideshow_id", referencedColumnName = "id")
+    private Slideshow slideshow;
+
+    @Transient
+    private Long slideshowId;
+
     public Post() { }
 
     public Post(String title, String body, String subtitle) {
@@ -130,5 +137,21 @@ public class Post extends Auditable<String> {
 
     public void setSoundCloudUrl(String soundCloudUrl) {
         this.soundCloudUrl = soundCloudUrl;
+    }
+
+    public Slideshow getSlideshow() {
+        return slideshow;
+    }
+
+    public void setSlideshow(Slideshow slideshow) {
+        this.slideshow = slideshow;
+    }
+
+    public Long getSlideshowId() {
+        return slideshowId;
+    }
+
+    public void setSlideshowId(Long slideshowId) {
+        this.slideshowId = slideshowId;
     }
 }

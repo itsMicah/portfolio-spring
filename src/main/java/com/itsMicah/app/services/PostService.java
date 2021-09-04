@@ -1,6 +1,7 @@
 package com.itsMicah.app.services;
 
 import com.itsMicah.app.domain.Post;
+import com.itsMicah.app.domain.Slideshow;
 import com.itsMicah.app.repositories.PostRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -13,13 +14,19 @@ import java.util.Optional;
 public class PostService {
 
     PostRepository postRepository;
+    SlideshowService slideshowService;
 
     @Autowired
-    public PostService(PostRepository postRepository) {
+    public PostService(PostRepository postRepository, SlideshowService slideshowService) {
         this.postRepository = postRepository;
+        this.slideshowService = slideshowService;
     }
 
     public Post savePost(Post post) {
+        if (post.getSlideshowId() != null) {
+            Slideshow slideshow = slideshowService.getSlideshow(post.getSlideshowId());
+            post.setSlideshow(slideshow);
+        }
         return postRepository.save(post);
     }
 

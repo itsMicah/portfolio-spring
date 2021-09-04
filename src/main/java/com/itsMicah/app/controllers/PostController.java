@@ -1,8 +1,10 @@
 package com.itsMicah.app.controllers;
 
 import com.itsMicah.app.domain.Post;
+import com.itsMicah.app.domain.Slideshow;
 import com.itsMicah.app.exceptions.PostNotFoundException;
 import com.itsMicah.app.services.PostService;
+import com.itsMicah.app.services.SlideshowService;
 import com.itsMicah.app.services.TagService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,14 +27,16 @@ public class PostController {
     Logger logger = LoggerFactory.getLogger(PostController.class);
 
     public PostService postService;
+    public SlideshowService slideshowService;
     public TagService tagService;
 
     public PostController() { }
 
     @Autowired
-    public PostController(PostService postService, TagService tagService) {
+    public PostController(PostService postService, TagService tagService, SlideshowService slideshowService) {
         this.postService = postService;
         this.tagService = tagService;
+        this.slideshowService = slideshowService;
     }
 
     @PostMapping()
