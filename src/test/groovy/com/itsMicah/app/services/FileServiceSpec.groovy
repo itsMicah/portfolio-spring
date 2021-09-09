@@ -16,6 +16,7 @@ class FileServiceSpec extends Specification {
     void setup() {
         fileService = new FileService()
         fileService.fileRepository = Mock(FileRepository)
+        fileService.googleStorageService = Mock(GoogleStorageService)
 
         file = new File()
         file.id = 1
@@ -52,6 +53,8 @@ class FileServiceSpec extends Specification {
         fileService.deleteFile(file.id)
 
         then: 'the file should be deleted'
+        1 * fileService.fileRepository.findById(_) >> Optional.of(file)
+        1 * fileService.googleStorageService.deleteFile(_)
         1 * fileService.fileRepository.deleteById(_)
     }
 

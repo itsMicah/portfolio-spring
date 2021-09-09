@@ -53,6 +53,7 @@ class SlideController {
 
         Slide storedSlide = slideService.getSlide(id);
         storedSlide.setLocation(slide.getLocation());
+        storedSlide.setLink(slide.getLink());
 
         slideService.saveSlide(slide);
     }

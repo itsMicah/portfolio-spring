@@ -1,0 +1,1 @@
+ALTER TABLE slide ADD COLUMN link varchar(250);

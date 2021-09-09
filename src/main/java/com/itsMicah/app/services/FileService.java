@@ -37,6 +37,10 @@ public class FileService {
     FileRepository fileRepository;
     GoogleStorageService googleStorageService;
 
+    public FileService() {
+
+    }
+
     @Autowired
     public FileService(FileRepository fileRepository, GoogleStorageService googleStorageService) {
         this.fileRepository = fileRepository;

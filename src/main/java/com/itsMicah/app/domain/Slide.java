@@ -22,6 +22,9 @@ public class Slide {
     @Column()
     private String location;
 
+    @Column
+    private String link;
+
     private Date createdAt;
 
     @ManyToMany(fetch = FetchType.LAZY,
@@ -55,5 +58,13 @@ public class Slide {
 
     public void setSlideshows(Set<Slideshow> slideshows) {
         this.slideshows = slideshows;
+    }
+
+    public String getLink() {
+        return link;
+    }
+
+    public void setLink(String link) {
+        this.link = link;
     }
 }
