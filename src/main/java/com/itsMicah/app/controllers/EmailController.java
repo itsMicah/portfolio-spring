@@ -47,7 +47,7 @@ public class EmailController {
     @PostMapping("/send/newsletter")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public Long sendEmail(@Valid @RequestBody Email email) {
-        logger.debug("Trying to send email", email);
+        logger.info("Trying to send email: " + email.toString());
 
         Long id = emailService.saveEmail(email);
         emailService.sendNewsletter(email);

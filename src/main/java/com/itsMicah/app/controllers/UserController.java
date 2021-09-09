@@ -35,13 +35,16 @@ public class UserController {
 
     @PostMapping("/register")
     public void signUp(@Valid @RequestBody ApplicationUser user) {
+        logger.info("Sign up request received: " + user.toString());
         user.setPassword(bCryptPasswordEncoder.encode(user.getPassword()));
         applicationUserRepository.save(user);
+        logger.info("Sign up successful: " + user.toString());
     }
 
     @GetMapping("/ping")
     public void ping() {
-        logger.debug("PING: User is authenticated");
+
+        logger.info("PING ENDPOINT: User is authenticated");
     }
 
     @GetMapping("/sitemap.xml")

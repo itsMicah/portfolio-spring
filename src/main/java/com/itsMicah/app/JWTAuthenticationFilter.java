@@ -34,6 +34,7 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
         try {
             ApplicationUser creds = new ObjectMapper()
                     .readValue(req.getInputStream(), ApplicationUser.class);
+            logger.info("Login attempt detected: " + creds.getEmail());
 
             return authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
@@ -58,5 +59,9 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
                 .sign(HMAC512(SECRET.getBytes()));
         res.addHeader(HEADER_STRING, TOKEN_PREFIX + token);
         res.addHeader("Access-Control-Expose-Headers", "Authorization");
+
+        String username = ((User) auth.getPrincipal()).getUsername();
+
+        logger.info("Authentication successful: " + username);
     }
 }
