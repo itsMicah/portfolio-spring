@@ -1,22 +1,19 @@
 package com.itsMicah.app.controllers;
 
 import com.itsMicah.app.domain.Event;
-import com.itsMicah.app.domain.File;
 import com.itsMicah.app.dto.LiveForm;
 import com.itsMicah.app.services.EventService;
 import com.itsMicah.app.services.FileService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.CountDownLatch;
-import java.util.stream.Stream;
 
 @RestController
 @RequestMapping("/live")
@@ -29,6 +26,7 @@ class LiveController {
 
     public LiveController() { }
 
+    @Autowired
     public LiveController(EventService eventService, FileService fileService) {
 
         this.eventService = eventService;
