@@ -54,6 +54,10 @@ class EventController {
         storedEvent.setCode(event.getCode());
         storedEvent.setDescription(event.getDescription());
         storedEvent.setStartDate(event.getStartDate());
+        storedEvent.setEventBanner(event.getEventBanner());
+        storedEvent.setEventProgram(event.getEventProgram());
+        storedEvent.setEventSurvey(event.getEventSurvey());
+        storedEvent.setRaffle(event.getRaffle());
 
         eventService.saveEvent(event);
     }

@@ -33,6 +33,13 @@ public class ExceptionHandlerController extends ResponseEntityExceptionHandler {
         return new ErrorResponse(404, exception.getMessage());
     }
 
+    @ExceptionHandler(EventNotFoundException.class)
+    @ResponseStatus(value = HttpStatus.NOT_FOUND)
+    @ResponseBody
+    public ErrorResponse handleEventNotFoundException(EventNotFoundException exception) {
+        return new ErrorResponse(404, exception.getMessage());
+    }
+
     @ExceptionHandler(SlideshowNotFoundException.class)
     @ResponseStatus(value = HttpStatus.NOT_FOUND)
     @ResponseBody

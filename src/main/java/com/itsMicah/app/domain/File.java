@@ -33,6 +33,15 @@ public class File {
 
     public File() { }
 
+    public File(String baseName, String type, String title) {
+        long timestamp = System.currentTimeMillis();
+        this.name = String.format("%s-%s", timestamp, baseName);
+        this.type = type;
+        this.title = title;
+        this.path = "https://storage.googleapis.com/micerbeats-live-events/" + this.name;
+    }
+
+
     public File(String baseName, String type, String description, String title) {
         long timestamp = System.currentTimeMillis();
         this.name = String.format("%s-%s", timestamp, baseName);

@@ -62,6 +62,13 @@ public class FileService {
         return new File(baseName, type, description, title);
     }
 
+    public File generateNewFile(MultipartFile fileData,String title) {
+        String rawName = fileData.getOriginalFilename();
+        String type = FilenameUtils.getExtension(rawName);
+        String baseName = FilenameUtils.getBaseName(rawName);
+        return new File(baseName, type, title);
+    }
+
     public void deleteFile(Long id) {
         Optional<File> file = getFile(id);
         if (!file.isPresent()) {

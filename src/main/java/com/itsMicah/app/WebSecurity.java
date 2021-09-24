@@ -31,6 +31,8 @@ public class WebSecurity extends WebSecurityConfigurerAdapter {
         http.cors().and().csrf().disable().authorizeRequests()
                 .antMatchers(HttpMethod.POST, "/login").permitAll()
                 .antMatchers(HttpMethod.GET, "/post**", "/post/**").permitAll()
+                .antMatchers(HttpMethod.POST, "/live**", "/live/**").permitAll()
+                .antMatchers(HttpMethod.POST, "/live/file**", "/live/file/**").permitAll()
                 .antMatchers(HttpMethod.POST, "/email/subscribe").permitAll()
                 .antMatchers(HttpMethod.GET, "/tag**", "/tag/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/slideshow**", "/slideshow/**").permitAll()

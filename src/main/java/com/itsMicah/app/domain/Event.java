@@ -3,6 +3,8 @@ package com.itsMicah.app.domain;
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = Event.tableName)
@@ -31,7 +33,31 @@ public class Event {
     @Column()
     private Date startDate;
 
+    @Column()
+    private String eventProgram;
+
+    @Column()
+    private String eventBanner;
+
+    @Column()
+    private String eventSurvey;
+
+    @Column()
+    private Boolean raffle;
+
+    @Column()
+    private Boolean active;
+
     private Date createdAt;
+
+    @ManyToMany(fetch = FetchType.LAZY,
+            cascade = {
+                    CascadeType.PERSIST
+            })
+    @JoinTable(name = "event_files",
+            joinColumns = { @JoinColumn(name = "event_id") },
+            inverseJoinColumns = { @JoinColumn(name = "file_id") })
+    private Set<File> files = new HashSet<>();
 
     public Long getId() {
         return id;
@@ -79,5 +105,53 @@ public class Event {
 
     public void setStartDate(Date startDate) {
         this.startDate = startDate;
+    }
+
+    public Set<File> getFiles() {
+        return files;
+    }
+
+    public void setFiles(Set<File> files) {
+        this.files = files;
+    }
+
+    public String getEventProgram() {
+        return eventProgram;
+    }
+
+    public void setEventProgram(String eventProgram) {
+        this.eventProgram = eventProgram;
+    }
+
+    public String getEventBanner() {
+        return eventBanner;
+    }
+
+    public void setEventBanner(String eventBanner) {
+        this.eventBanner = eventBanner;
+    }
+
+    public String getEventSurvey() {
+        return eventSurvey;
+    }
+
+    public void setEventSurvey(String eventSurvey) {
+        this.eventSurvey = eventSurvey;
+    }
+
+    public Boolean getActive() {
+        return active;
+    }
+
+    public void setActive(Boolean active) {
+        this.active = active;
+    }
+
+    public Boolean getRaffle() {
+        return raffle;
+    }
+
+    public void setRaffle(Boolean raffle) {
+        this.raffle = raffle;
     }
 }
