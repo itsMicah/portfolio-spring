@@ -39,6 +39,12 @@ public class Post extends Auditable<String> {
     @Column()
     private Boolean featured;
 
+    @Column()
+    private Long slideshowId;
+
+    @Transient
+    private Slideshow slideshow;
+
     @Transient
     private List<String> labelTags;
 
@@ -130,5 +136,21 @@ public class Post extends Auditable<String> {
 
     public void setSoundCloudUrl(String soundCloudUrl) {
         this.soundCloudUrl = soundCloudUrl;
+    }
+
+    public Long getSlideshowId() {
+        return slideshowId;
+    }
+
+    public void setSlideshowId(Long slideshowId) {
+        this.slideshowId = slideshowId;
+    }
+
+    public Slideshow getSlideshow() {
+        return slideshow;
+    }
+
+    public void setSlideshow(Slideshow slideshow) {
+        this.slideshow = slideshow;
     }
 }

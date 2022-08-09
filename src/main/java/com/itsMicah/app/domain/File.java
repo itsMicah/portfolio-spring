@@ -38,7 +38,7 @@ public class File {
         this.name = String.format("%s-%s", timestamp, baseName);
         this.type = type;
         this.title = title;
-        this.path = "https://storage.googleapis.com/micerbeats-live-events/" + this.name;
+        this.path = "https://portfolio-bucket.nyc3.digitaloceanspaces.com/micerbeats-live-events/" + this.name;
     }
 
 
@@ -48,7 +48,7 @@ public class File {
         this.type = type;
         this.description = description;
         this.title = title;
-        this.path = System.getenv("BUCKET_URL") + this.name;
+        this.path = System.getenv("BUCKET_URL") + "image/" + this.name + "." + this.type;
     }
 
     public Long getId() {
