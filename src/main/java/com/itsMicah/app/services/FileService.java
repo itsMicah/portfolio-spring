@@ -36,15 +36,16 @@ public class FileService {
 
     FileRepository fileRepository;
     GoogleStorageService googleStorageService;
+    DigitalOceanService digitalOceanService;
 
     public FileService() {
 
     }
 
     @Autowired
-    public FileService(FileRepository fileRepository, GoogleStorageService googleStorageService) {
+    public FileService(FileRepository fileRepository, DigitalOceanService digitalOceanService) {
         this.fileRepository = fileRepository;
-        this.googleStorageService = googleStorageService;
+        this.digitalOceanService = digitalOceanService;
     }
 
     public File saveFile(File file) {
@@ -74,7 +75,7 @@ public class FileService {
         if (!file.isPresent()) {
             throw new FileNotFoundException(id);
         }
-        googleStorageService.deleteFile(file.get());
+        digitalOceanService.deleteFile(file.get());
         fileRepository.deleteById(id);
     }
 

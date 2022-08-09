@@ -1,6 +1,8 @@
 package com.itsMicah.app.services;
 
 import com.itsMicah.app.domain.Post;
+import com.itsMicah.app.domain.Slideshow;
+import com.itsMicah.app.exceptions.PostNotFoundException;
 import com.itsMicah.app.repositories.PostRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -13,18 +15,35 @@ import java.util.Optional;
 public class PostService {
 
     PostRepository postRepository;
+    SlideshowService slideshowService;
+
+    public PostService() {}
 
     @Autowired
-    public PostService(PostRepository postRepository) {
+    public PostService(PostRepository postRepository, SlideshowService slideshowService) {
         this.postRepository = postRepository;
+        this.slideshowService = slideshowService;
     }
 
     public Post savePost(Post post) {
         return postRepository.save(post);
     }
 
-    public Optional<Post> getPost(Long id) {
-        return postRepository.findById(id);
+    public Post getPost(Long id) {
+        Optional<Post> postOptional = postRepository.findById(id);
+
+        if (! postOptional.isPresent()) {
+            throw new PostNotFoundException(id);
+        }
+
+        Post post = postOptional.get();
+
+        if (post.getSlideshowId() != null) {
+            Slideshow slideshow = slideshowService.getSlideshow(post.getSlideshowId());
+            post.setSlideshow(slideshow);
+        }
+
+        return post;
     }
 
     public Page<Post> listAllByPage(Pageable pageable) {
