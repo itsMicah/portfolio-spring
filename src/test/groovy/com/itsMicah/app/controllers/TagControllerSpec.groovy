@@ -1,13 +1,9 @@
 package com.itsMicah.app.controllers
 
-import com.itsMicah.app.controllers.TagController
 import com.itsMicah.app.domain.Post
-import com.itsMicah.app.domain.PostTag
 import com.itsMicah.app.domain.Tag
 import com.itsMicah.app.exceptions.PostNotFoundException
 import com.itsMicah.app.exceptions.TagNotFoundException
-import com.itsMicah.app.repositories.PostTagRepository
-import com.itsMicah.app.repositories.TagRepository
 import com.itsMicah.app.services.PostService
 import com.itsMicah.app.services.TagService
 import spock.lang.Specification
@@ -18,8 +14,6 @@ class TagControllerSpec extends Specification {
 
     def tagService
     def postService
-    def tagRepository
-    def postTagRepository
 
     Tag tag
     Post post
@@ -43,7 +37,7 @@ class TagControllerSpec extends Specification {
             tagController.associatePostTag(id, tags)
 
         then:
-        1 * tagController.postService.getPost(_) >> Optional.of(post)
+        1 * tagController.postService.getPost(_) >> post
         4 * tagController.tagService.associatePostTag(*_)
     }
 
@@ -62,7 +56,7 @@ class TagControllerSpec extends Specification {
         tagController.dissociatePostTag(id, tags)
 
         then:
-        1 * tagController.postService.getPost(_) >> Optional.of(post)
+        1 * tagController.postService.getPost(_) >> post
         4 * tagController.tagService.dissociatePostTag(*_)
     }
 

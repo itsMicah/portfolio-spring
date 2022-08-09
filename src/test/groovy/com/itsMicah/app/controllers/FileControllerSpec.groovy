@@ -3,8 +3,8 @@ package com.itsMicah.app.controllers
 import com.itsMicah.app.domain.File
 import com.itsMicah.app.dto.EditFile
 import com.itsMicah.app.exceptions.FileNotFoundException
+import com.itsMicah.app.services.DigitalOceanService
 import com.itsMicah.app.services.FileService
-import com.itsMicah.app.services.GoogleStorageService
 import com.itsMicah.app.services.TagService
 import org.springframework.mock.web.MockMultipartFile
 import org.springframework.web.multipart.MultipartFile
@@ -22,7 +22,7 @@ class FileControllerSpec extends Specification {
         fileController = new FileController()
         fileController.fileService = Mock(FileService)
         fileController.tagService = Mock(TagService)
-        fileController.googleStorageService = Mock(GoogleStorageService)
+        fileController.digitalOceanService = Mock(DigitalOceanService)
 
         // new file
         javaFile = new java.io.File('./src/main/resources/lol.jpg')
@@ -42,7 +42,7 @@ class FileControllerSpec extends Specification {
         then: 'i verify the file was generated, store, saved and tags added'
         1 * fileController.fileService.validateFileType(_)
         1 * fileController.fileService.generateNewFile(*_) >> file
-        1 * fileController.googleStorageService.createFile(*_)
+        1 * fileController.digitalOceanService.createFile(*_)
         1 * fileController.fileService.saveFile(_) >> file
 
         and: 'i verify the file was successfully returned'
