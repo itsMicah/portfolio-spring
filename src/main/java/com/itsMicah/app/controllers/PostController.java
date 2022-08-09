@@ -50,12 +50,8 @@ public class PostController {
     @PutMapping(value = "/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void editPost(@PathVariable Long id, @Valid @RequestBody Post post) {
-        Optional<Post> storedPost = postService.getPost(id);
-        if (! storedPost.isPresent()) {
-            throw new PostNotFoundException(id);
-        }
+        Post updatedPost = postService.getPost(id);
 
-        Post updatedPost = storedPost.get();
         updatedPost.setTitle(post.getTitle());
         updatedPost.setSubtitle(post.getSubtitle());
         updatedPost.setBody(post.getBody());
@@ -63,6 +59,7 @@ public class PostController {
         updatedPost.setSoundCloudUrl(post.getSoundCloudUrl());
         updatedPost.setPreview(post.getPreview());
         updatedPost.setFeatured(post.getFeatured());
+        updatedPost.setSlideshowId(post.getSlideshowId());
 
         postService.savePost(updatedPost);
 
@@ -73,11 +70,8 @@ public class PostController {
     @ResponseStatus(HttpStatus.OK)
     @ResponseBody
     public Post getPost(@PathVariable Long id) {
-        Optional<Post> post = postService.getPost(id);
-        if (! post.isPresent()) {
-            throw new PostNotFoundException(id);
-        }
-        return post.get();
+        Post post = postService.getPost(id);
+        return post;
     }
 
     @RequestMapping(value = "/{id}", method = RequestMethod.DELETE, produces = {"application/json"})

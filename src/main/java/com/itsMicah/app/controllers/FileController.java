@@ -1,14 +1,11 @@
 package com.itsMicah.app.controllers;
 
-import com.google.cloud.storage.Blob;
 import com.itsMicah.app.domain.File;
 import com.itsMicah.app.dto.EditFile;
 import com.itsMicah.app.exceptions.FileNotFoundException;
+import com.itsMicah.app.services.DigitalOceanService;
 import com.itsMicah.app.services.FileService;
-import com.itsMicah.app.services.GoogleStorageService;
 import com.itsMicah.app.services.TagService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -21,26 +18,23 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Optional;
 
 @RestController
 @RequestMapping("/file")
 public class FileController {
 
-    Logger logger = LoggerFactory.getLogger(FileController.class);
     public FileService fileService;
     public TagService tagService;
-    public GoogleStorageService googleStorageService;
+    public DigitalOceanService digitalOceanService;
 
     public FileController() { }
 
     @Autowired
-    public FileController(FileService fileService, TagService tagService, GoogleStorageService googleStorageService) {
+    public FileController(FileService fileService, TagService tagService, DigitalOceanService digitalOceanService) {
         this.fileService = fileService;
         this.tagService = tagService;
-        this.googleStorageService = googleStorageService;
+        this.digitalOceanService = digitalOceanService;
     }
 
     @PostMapping()
@@ -51,7 +45,7 @@ public class FileController {
     ) {
         fileService.validateFileType(fileData);
         File file = fileService.generateNewFile(fileData, description, title);
-        this.googleStorageService.createFile(file, fileData);
+        this.digitalOceanService.createFile(file, fileData);
         file = fileService.saveFile(file);
         return file.getId();
     }
