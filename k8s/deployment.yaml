@@ -12,13 +12,14 @@ spec:
       labels:
         app: portfolio-spring
     spec:
-      serviceAccountName: gke-access-gcs
+#      serviceAccountName: gke-access-gcs
 #      serviceAccountName: ksa-google
       # [END cloud_sql_proxy_k8s_sa]
       # [START cloud_sql_proxy_k8s_secrets]
       containers:
         - name: portfolio-spring
-          image: gcr.io/website-317315/portfolio-spring:latest
+          image: registry.digitalocean.com/paintscott/portfolio-spring:2.0.3
+#          image: gcr.io/website-317315/portfolio-spring:latest
 #          volumeMounts:
 #            - name: service-account-credentials-volume
 #              mountPath: /etc/gcp
@@ -28,11 +29,6 @@ spec:
               value: jdbc:mysql://mysql:3306
             - name: DB_USER
               value: root
-            - name: MAILGUN
-              valueFrom:
-                secretKeyRef:
-                  name: mailgun
-                  key: mailgun.txt
             - name: DB_PASS
               valueFrom:
                 secretKeyRef:

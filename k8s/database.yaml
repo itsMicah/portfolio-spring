@@ -45,4 +45,4 @@ spec:
       volumes:
         - name: mysql-persistent-storage
           persistentVolumeClaim:
-            claimName: my-readonly-pvc
+            claimName: mysql-pvc-claim
