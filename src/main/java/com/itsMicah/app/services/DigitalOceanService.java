@@ -32,6 +32,20 @@ public class DigitalOceanService {
                 .withCannedAcl(CannedAccessControlList.PublicRead));
     }
 
+    @SneakyThrows
+    public void createFile(com.itsMicah.app.domain.File file, MultipartFile fileData, String bucketName) {
+        String key = bucketName + "/image/" + file.getFileName();
+        ObjectMetadata metadata = new ObjectMetadata();
+
+        metadata.setContentLength(fileData.getInputStream().available());
+        if (fileData.getContentType() != null && !"".equals(fileData.getContentType())) {
+            metadata.setContentType(fileData.getContentType());
+        }
+
+        s3Client.putObject(new PutObjectRequest(bucketName, key, fileData.getInputStream(), metadata)
+                .withCannedAcl(CannedAccessControlList.PublicRead));
+    }
+
     public void deleteFile(com.itsMicah.app.domain.File file) {
         String key = "image/" + file.getFileName();
         s3Client.deleteObject(new DeleteObjectRequest(bucketName, key));

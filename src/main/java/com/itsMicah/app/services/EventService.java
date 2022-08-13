@@ -23,17 +23,17 @@ public class EventService {
 
     EventRepository eventRepository;
     FileService fileService;
-    GoogleStorageService googleStorageService;
+    DigitalOceanService digitalOceanService;
 
     Logger logger = LoggerFactory.getLogger(EventService.class);
 
     EventService() {}
 
     @Autowired
-    EventService(EventRepository eventRepository, FileService fileService, GoogleStorageService googleStorageService) {
+    EventService(EventRepository eventRepository, FileService fileService, DigitalOceanService digitalOceanService) {
         this.eventRepository = eventRepository;
         this.fileService = fileService;
-        this.googleStorageService = googleStorageService;
+        this.digitalOceanService = digitalOceanService;
     }
 
     public Event saveEvent(Event event) {
@@ -89,7 +89,7 @@ public class EventService {
         file.setDescription("event file upload");
         file = fileService.saveFile(file);
 
-        googleStorageService.createFile(file, fileData, bucketName);
+        digitalOceanService.createFile(file, fileData, bucketName);
 
         Set<File> files = event.getFiles();
         files.add(file);
