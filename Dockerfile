@@ -9,7 +9,7 @@ RUN apk update
 RUN apk upgrade
 RUN apk add bash
 
-ENV DB_USER=website-sql
+ENV DB_USER=doadmin
 
 ENV PORT=80
 EXPOSE 80:8080
