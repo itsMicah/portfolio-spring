@@ -18,7 +18,7 @@ spec:
       # [START cloud_sql_proxy_k8s_secrets]
       containers:
         - name: portfolio-spring
-          image: registry.digitalocean.com/paintscott/portfolio-spring:2.0.3
+          image: registry.digitalocean.com/paintscott/portfolio-spring:2.1.0
 #          image: gcr.io/website-317315/portfolio-spring:latest
 #          volumeMounts:
 #            - name: service-account-credentials-volume
@@ -41,7 +41,7 @@ spec:
             - name: STORAGE_BUCKET
               value: micerbeats-website
             - name: BUCKET_URL
-              value: https://storage.googleapis.com/micerbeats-website/
+              value: https://portfolio-bucket.nyc3.digitaloceanspaces.com/
 #            - name: GOOGLE_APPLICATION_CREDENTIALS
 #              value: /portfolio-spring.json
 #            - name: GOOGLE_APPLICATION_CREDENTIALS

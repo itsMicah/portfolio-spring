@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
         - name: "portfolio-react-sha256-1"
-          image: "gcr.io/website-317315/portfolio-react@sha256:a49641a13314a269526c1bc551d6ae234e0fe38561834dd997f615cd1fdea17c"
+          image: "registry.digitalocean.com/paintscott/portfolio-react:3.0.9"
           env:
             - name: "REACT_APP_BASE_URL"
               valueFrom:
@@ -42,23 +42,23 @@ spec:
                 configMapKeyRef:
                   key: "REACT_APP_IS_DEV"
                   name: "portfolio-react-config-pr1f"
----
-apiVersion: "autoscaling/v2beta1"
-kind: "HorizontalPodAutoscaler"
-metadata:
-  name: "portfolio-react-hpa-7zev"
-  namespace: "default"
-  labels:
-    app: "portfolio-react"
-spec:
-  scaleTargetRef:
-    kind: "Deployment"
-    name: "portfolio-react"
-    apiVersion: "apps/v1"
-  minReplicas: 1
-  maxReplicas: 5
-  metrics:
-    - type: "Resource"
-      resource:
-        name: "cpu"
-        targetAverageUtilization: 80
+#---
+#apiVersion: "autoscaling/v2beta1"
+#kind: "HorizontalPodAutoscaler"
+#metadata:
+#  name: "portfolio-react-hpa-7zev"
+#  namespace: "default"
+#  labels:
+#    app: "portfolio-react"
+#spec:
+#  scaleTargetRef:
+#    kind: "Deployment"
+#    name: "portfolio-react"
+#    apiVersion: "apps/v1"
+#  minReplicas: 1
+#  maxReplicas: 2
+#  metrics:
+#    - type: "Resource"
+#      resource:
+#        name: "cpu"
+#        targetAverageUtilization: 80
