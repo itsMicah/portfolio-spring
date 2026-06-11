@@ -42,6 +42,21 @@ spec:
               value: micerbeats-website
             - name: BUCKET_URL
               value: https://portfolio-bucket.nyc3.digitaloceanspaces.com/
+            - name: DO_SPACE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: do-spaces
+                  key: access-key
+            - name: DO_SPACE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: do-spaces
+                  key: secret-key
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: jwt
+                  key: secret
 #            - name: GOOGLE_APPLICATION_CREDENTIALS
 #              value: /portfolio-spring.json
 #            - name: GOOGLE_APPLICATION_CREDENTIALS

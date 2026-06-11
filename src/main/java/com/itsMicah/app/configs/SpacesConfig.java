@@ -13,9 +13,9 @@ import com.amazonaws.services.s3.AmazonS3ClientBuilder;
 @Configuration
 public class SpacesConfig {
 
-    private String doSpaceKey = "DO008D4YNWJDPUNURYF3";
+    private String doSpaceKey = System.getenv("DO_SPACE_KEY");
 
-    private String doSpaceSecret = "k3hVYPYq+KiYKRhW4wsztFJeFpv/6EJbDfIjShYyamU";
+    private String doSpaceSecret = System.getenv("DO_SPACE_SECRET");
 
     private String doSpaceEndpoint = "https://nyc3.digitaloceanspaces.com";
 

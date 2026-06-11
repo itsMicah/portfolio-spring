@@ -40,7 +40,7 @@ CREATE TABLE `user` (
 
 LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
-INSERT INTO `user` VALUES (1,'prescottmicah@gmail.com','$2a$10$B17QvUrGre7tv0sxiHDyt.u.c9ivjORJHVVfozDDda7Hewrj5YDUK','Micah Prescott','2020-05-19 23:18:19','2020-05-19 23:18:19');
+INSERT INTO `user` VALUES (1,'admin@example.com','__REDACTED_PASSWORD_HASH__','Admin User','2020-05-19 23:18:19','2020-05-19 23:18:19');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

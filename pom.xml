@@ -229,15 +229,6 @@
 				<artifactId>flyway-maven-plugin</artifactId>
 				<version>7.10.0</version>
 			</plugin>
-<!--			<plugin>-->
-<!--				<groupId>org.flywaydb</groupId>-->
-<!--				<artifactId>flyway-maven-plugin</artifactId>-->
-<!--				<configuration>-->
-<!--					<url>jdbc:mysql://localhost:3306/portfolio</url>-->
-<!--					<user>micah</user>-->
-<!--					<password>123123123</password>-->
-<!--				</configuration>-->
-<!--			</plugin>-->
 		</plugins>
 	</build>
 
